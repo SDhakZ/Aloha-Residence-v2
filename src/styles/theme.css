@@ -1,0 +1,19 @@
+@theme {
+  /* Fonts */
+  --font-display: "Kalista Serif", serif;
+  --font-body: "Roboto Serif", serif;
+
+  /* Colors (luxury palette) */
+  --color-primary: oklch(0.28 0.04 170); /* deep green */
+  --color-secondary: oklch(0.78 0.12 85); /* gold */
+  --color-dark: oklch(0.15 0 0);
+  --color-light: oklch(0.98 0 0);
+  --color-muted: oklch(0.55 0 0);
+
+  /* Breakpoints */
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+
+  /* Spacing rhythm */
+  --space-section: clamp(5rem, 8vw, 7rem);
+}

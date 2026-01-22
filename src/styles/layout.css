@@ -1,0 +1,30 @@
+@layer components {
+  /* Sections */
+  .section {
+    padding-block: var(--space-section);
+  }
+
+  .section-light {
+    @apply bg-light text-dark;
+  }
+
+  .section-dark {
+    @apply bg-primary text-white;
+  }
+
+  /* Container */
+  .container-base {
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 4rem);
+  }
+
+  /* Grids */
+  .grid-2 {
+    @apply grid grid-cols-1 lg:grid-cols-2 gap-12 items-center;
+  }
+
+  .grid-3 {
+    @apply grid grid-cols-1 md:grid-cols-3 gap-8;
+  }
+}

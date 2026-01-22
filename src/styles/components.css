@@ -1,0 +1,21 @@
+@layer components {
+  .heading-xl {
+    font-family: var(--font-display);
+    @apply text-4xl md:text-6xl font-light tracking-wide uppercase;
+  }
+
+  .heading-lg {
+    font-family: var(--font-display);
+    @apply text-3xl md:text-4xl;
+  }
+
+  .body-text {
+    font-family: var(--font-body);
+    @apply text-base md:text-lg leading-relaxed text-muted;
+  }
+
+  .btn-primary {
+    @apply px-8 py-3 border border-white uppercase tracking-widest
+           hover:bg-white hover:text-primary transition;
+  }
+}

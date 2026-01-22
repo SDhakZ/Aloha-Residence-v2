@@ -1,0 +1,8 @@
+/* Kalista Serif (Headings) */
+@font-face {
+  font-family: "Kalista Serif";
+  src: url("/src/assets/fonts/Kalista-Serif-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
