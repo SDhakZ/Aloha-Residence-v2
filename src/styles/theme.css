@@ -11,6 +11,7 @@
   --color-muted: oklch(0.55 0 0);
 
   /* Breakpoints */
+  --breakpoint-sm: 540px;
   --breakpoint-lg: 1024px;
   --breakpoint-xl: 1280px;
 

@@ -1,7 +1,11 @@
+import { layoutConfig } from "../../config/layoutConfig";
+import Hero from "./sections/Hero";
+
 export default function Home() {
   return (
-    <div className="text-xl">
-      <h1>Welcome to Aloha Residence</h1>
+    <div className="min-h-[200vh]">
+      <Hero />
+      {/* Other sections will go here */}
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import { ChevronUp, Menu } from "lucide-react";
 import LogoMinimal from "../../assets/logo-minimal";
+import { layoutConfig } from "../../config/layoutConfig";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -53,8 +54,10 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-[#F5F5F1] ">
-      <div className="relative flex justify-between items-center px-8 py-6">
+    <header className="sticky top-0 z-50 bg-[#F5F5F1]">
+      <div
+        className={`relative flex justify-between items-center ${layoutConfig.padding.md} py-6`}
+      >
         <button
           ref={toggleButtonRef}
           className="absolute cursor-pointer left-8 flex flex-col gap-1.5"
@@ -88,20 +91,20 @@ export default function Header() {
         {isMenuOpen && (
           <motion.nav
             ref={menuRef}
-            className="overflow-hidden bg-gray-100 border-b border-gray-200"
+            className={`overflow-hidden bg-gray-100 border-b border-gray-200`}
             variants={navVariants}
             initial="hidden"
             animate="visible"
             exit="exit"
           >
-            <div className="flex gap-16 px-12 py-8">
+            <div className={`flex gap-16 ${layoutConfig.padding.lg} py-8`}>
               <div className="flex-1">
                 <ul className="space-y-6">
                   {menuItems.map((item) => (
                     <li key={item.label}>
                       <Link
                         to={item.href}
-                        className="text-sm text-gray-800 tracking-wider hover:text-gray-500 transition-colors font-mono"
+                        className="text-sm  text-gray-800 tracking-wider hover:text-gray-500 transition-colors font-mono"
                         onClick={() => setIsMenuOpen(false)}
                       >
                         {item.label}
