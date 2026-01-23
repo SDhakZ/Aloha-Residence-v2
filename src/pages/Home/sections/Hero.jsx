@@ -12,21 +12,21 @@ export default function Hero() {
   const buildingY = useTransform(scrollYProgress, [0, 1], [0, 30]);
 
   return (
-    <section className={`${layoutConfig.padding.md} mt-8`} ref={containerRef}>
+    <section className={`sm:px-8 sm:mt-8`} ref={containerRef}>
       <div
-        className={`${layoutConfig.padding.md} relative w-full h-[60svh] sm:h-[80svh] overflow-hidden rounded-lg`}
+        className={`${layoutConfig.padding.md} relative w-full h-[60svh] sm:h-[82svh] overflow-hidden `}
       >
         {/* Background Layer */}
         <div className="absolute inset-0 z-0">
           <img
             src="/images/hero-background-mobile.webp"
             alt="Sky background"
-            className="w-full h-full object-cover sm:hidden"
+            className="w-full h-full object-cover md:hidden"
           />
           <img
             src="/images/hero-background.webp"
             alt="Sky background"
-            className="hidden w-full h-full object-contain object-top sm:block"
+            className="hidden w-full h-full object-cover object-center sm:block"
           />
           <div className="absolute inset-0 bg-linear-to-b from-transparent via-transparent to-black/20"></div>
         </div>
@@ -39,7 +39,7 @@ export default function Hero() {
           <img
             src="/images/hero-building-mobile.webp"
             alt="Building"
-            className="w-full h-full object-contain object-top sm:hidden"
+            className="w-full h-full object-contain object-bottom sm:hidden"
           />
           <img
             src="/images/hero-building.webp"
@@ -56,10 +56,7 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="max-w-3xl"
           >
-            <h1
-              className="font-display font-bold text-white leading-relaxed"
-              style={{ fontSize: "clamp(1.5rem, 4.5vw, 4.3rem)" }}
-            >
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-display font-bold text-white leading-relaxed">
               SUPERIOR LIVING
               <br />
               <span className="relative inline-block">
