@@ -69,11 +69,9 @@ const Layouts = () => {
   };
 
   return (
-    <section
-      className={`${layoutConfig.padding.md} bg-white py-20 md:py-24 lg:py-32`}
-    >
+    <section className={`${layoutConfig.padding.md} bg-white py-6 md:py-8 `}>
       {/* Banner with Overlay */}
-      <div className="relative w-full mb-12 overflow-hidden">
+      <div className="relative w-full mb-12 overflow-x-hidden">
         <img
           src="/images/layouts-header.webp"
           alt="Layouts Header"
