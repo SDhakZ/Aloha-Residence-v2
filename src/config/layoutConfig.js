@@ -37,7 +37,7 @@ export const layoutConfig = {
 
   // Colors
   colors: {
-    bg: "#F5F5F1",
+    bg: "#FFFFFF",
     text: {
       primary: "#333333",
       secondary: "#666666",
