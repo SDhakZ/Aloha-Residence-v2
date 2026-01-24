@@ -11,7 +11,8 @@ export default function Header() {
   const toggleButtonRef = useRef(null);
 
   const menuItems = [
-    { label: "RESIDENCES", href: "/" },
+    { label: "HOME", href: "/" },
+    { label: "RESIDENCES", href: "/residence" },
     { label: "AMENITIES", href: "/amenities" },
     { label: "BUILDING", href: "/building" },
     { label: "COMMUNITY", href: "/community" },
@@ -112,7 +113,7 @@ export default function Header() {
                       <li key={item.label}>
                         <Link
                           to={item.href}
-                          className="text-sm  text-gray-800 tracking-wider hover:text-accent-green hover:opacity-85 transition-colors font-mono"
+                          className="text-xs font-display  text-gray-800 tracking-wider hover:text-green-800  transition-colors "
                           onClick={() => setIsMenuOpen(false)}
                         >
                           {item.label}
@@ -128,7 +129,7 @@ export default function Header() {
                       <li key={item.label}>
                         <Link
                           to={item.href}
-                          className="text-sm text-gray-600 tracking-widest hover:text-gray-900 transition-colors font-mono"
+                          className="text-xs font-display text-gray-600 tracking-widest hover:text-gray-900 transition-colors "
                           onClick={() => setIsMenuOpen(false)}
                         >
                           {item.label}
