@@ -9,7 +9,7 @@
   --color-dark: oklch(0.15 0 0);
   --color-light: oklch(0.98 0 0);
   --color-muted: oklch(0.55 0 0);
-  --color-accent: oklch(0.65 0.15 320); /* rich burgundy */
+  --color-accent-green: #1e3a34; /* rich burgundy */
   --color-heading: #121212;
   --color-body: #4d4d4d;
   /* Breakpoints */

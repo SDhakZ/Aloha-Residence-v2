@@ -72,9 +72,9 @@ export default function Header() {
         </button>
 
         <div className="flex-1 flex justify-center">
-          <Link to="/" className="flex items-center justify-center">
+          <a href="/" className="flex items-center justify-center">
             <LogoMinimal />
-          </Link>
+          </a>
         </div>
 
         <div className="absolute right-8">
@@ -89,48 +89,57 @@ export default function Header() {
 
       <AnimatePresence>
         {isMenuOpen && (
-          <motion.nav
-            ref={menuRef}
-            className={`overflow-hidden bg-gray-100 border-b border-gray-200`}
-            variants={navVariants}
-            initial="hidden"
-            animate="visible"
-            exit="exit"
-          >
-            <div className={`flex gap-16 ${layoutConfig.padding.lg} py-8`}>
-              <div className="flex-1">
-                <ul className="space-y-6">
-                  {menuItems.map((item) => (
-                    <li key={item.label}>
-                      <Link
-                        to={item.href}
-                        className="text-sm  text-gray-800 tracking-wider hover:text-gray-500 transition-colors font-mono"
-                        onClick={() => setIsMenuOpen(false)}
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+          <>
+            <motion.div
+              className="fixed inset-0 z-40"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsMenuOpen(false)}
+            />
+            <motion.nav
+              ref={menuRef}
+              className={`fixed top-20 left-0 right-0 bg-white border-b border-gray-200 z-50`}
+              variants={navVariants}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+            >
+              <div className={`flex gap-16 ${layoutConfig.padding.lg} py-8`}>
+                <div className="flex-1">
+                  <ul className="space-y-6">
+                    {menuItems.map((item) => (
+                      <li key={item.label}>
+                        <Link
+                          to={item.href}
+                          className="text-sm  text-gray-800 tracking-wider hover:text-accent-green hover:opacity-85 transition-colors font-mono"
+                          onClick={() => setIsMenuOpen(false)}
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-              <div className="flex-1">
-                <ul className="space-y-4">
-                  {footerLinks.map((item) => (
-                    <li key={item.label}>
-                      <Link
-                        to={item.href}
-                        className="text-sm text-gray-600 tracking-widest hover:text-gray-900 transition-colors font-mono"
-                        onClick={() => setIsMenuOpen(false)}
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                <div className="flex-1">
+                  <ul className="space-y-4">
+                    {footerLinks.map((item) => (
+                      <li key={item.label}>
+                        <Link
+                          to={item.href}
+                          className="text-sm text-gray-600 tracking-widest hover:text-gray-900 transition-colors font-mono"
+                          onClick={() => setIsMenuOpen(false)}
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-            </div>
-          </motion.nav>
+            </motion.nav>
+          </>
         )}
       </AnimatePresence>
     </header>
