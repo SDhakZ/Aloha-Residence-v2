@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { motion } from "motion/react";
-import { href } from "react-router-dom";
 
 export default function ExploreSection() {
   const [hoveredIndex, setHoveredIndex] = useState(null);

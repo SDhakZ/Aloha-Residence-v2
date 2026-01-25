@@ -10,14 +10,19 @@ export default function Hero() {
   });
 
   const buildingY = useTransform(scrollYProgress, [0, 1], [0, 30]);
-
+  const backgroundY = useTransform(scrollYProgress, [0, 1], [0, -30]);
+  const buildiningScale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
+  const backgroundScale = useTransform(scrollYProgress, [0, 1], [1.1, 1]);
   return (
     <section className={`sm:px-8 sm:mt-8`} ref={containerRef}>
       <div
         className={`${layoutConfig.padding.md} relative w-full h-[60svh] sm:h-[82svh] overflow-hidden `}
       >
         {/* Background Layer */}
-        <div className="absolute inset-0 z-0">
+        <motion.div
+          className="absolute inset-0 z-0"
+          style={{ y: backgroundY, scale: backgroundScale }}
+        >
           <img
             src="/images/home/hero-background-mobile.webp"
             alt="Sky background"
@@ -29,12 +34,12 @@ export default function Hero() {
             className="hidden w-full h-full object-cover object-center sm:block"
           />
           <div className="absolute inset-0 bg-linear-to-b from-transparent via-transparent to-black/20"></div>
-        </div>
+        </motion.div>
 
         {/* Building Layer - Animated */}
         <motion.div
           className="absolute bottom-0 sm:-bottom-20 right-0 z-10 w-full h-[90%]"
-          style={{ y: buildingY }}
+          style={{ y: buildingY, scale: buildiningScale }}
         >
           <img
             src="/images/home/hero-building-mobile.webp"
