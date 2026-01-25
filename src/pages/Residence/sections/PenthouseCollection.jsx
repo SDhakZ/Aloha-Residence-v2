@@ -61,7 +61,11 @@ export default function PenthouseCollection() {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="text-center"
         >
-          <CTAButton text="ENQUIRE NOW" href="/contact" />
+          <CTAButton
+            className="text-white/80 hover:text-white "
+            text="ENQUIRE NOW"
+            href="/contact"
+          />
         </motion.div>
       </div>
     </motion.section>

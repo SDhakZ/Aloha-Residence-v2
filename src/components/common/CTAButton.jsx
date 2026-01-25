@@ -13,7 +13,7 @@ export default function CTAButton({
       href={href}
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
-      className={`inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors text-base font-light tracking-widest cursor-pointer ${className}`}
+      className={`inline-flex items-center gap-2 transition-colors text-base font-light tracking-widest cursor-pointer ${className}`}
     >
       {text}{" "}
       <motion.span

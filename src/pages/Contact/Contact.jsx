@@ -287,7 +287,7 @@ function ContactForm() {
             </div>
 
             {/* Contact Info */}
-            <div className="bg-[#9B8B6F] text-white p-8 rounded">
+            <div className="bg-[#9B8B6F] text-white p-8 ">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {/* Address */}
                 <div>

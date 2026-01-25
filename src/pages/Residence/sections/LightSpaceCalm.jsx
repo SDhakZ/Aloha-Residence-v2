@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { layoutConfig } from "@/config/layoutConfig";
+import CTAButton from "@/components/common/CTAButton";
 
 export default function LightSpaceCalm() {
   return (
@@ -36,6 +37,7 @@ export default function LightSpaceCalm() {
             Unwinding—And Hosting—Equally Easy.
           </p>
         </motion.div>
+        <CTAButton className="text-heading w-full flex justify-center text-center mt-4" />
       </div>
     </motion.section>
   );
