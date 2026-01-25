@@ -67,7 +67,9 @@ export default function NavigationGrid({ excludePage }) {
               onMouseEnter={() => setHoveredIndex(index)}
               onMouseLeave={() => setHoveredIndex(null)}
               onClick={() => navigate(option.href)}
-              className="relative h-50 md:h-80 lg:h-96 overflow-hidden cursor-pointer group"
+              className={`relative h-50 md:h-80 lg:h-96 overflow-hidden cursor-pointer group ${
+                index === 0 ? "md:border-r-2 border-b-2 border-gray-100" : ""
+              }`}
             >
               {/* Background Image - Shows in opposite box when hovered (desktop only) */}
               {!isMobile && (
@@ -92,7 +94,7 @@ export default function NavigationGrid({ excludePage }) {
               />
 
               {/* Content */}
-              <div className="relative z-10 h-full flex flex-col items-center justify-center gap-6">
+              <div className="relative z-10 h-full flex flex-col items-center justify-center group gap-6">
                 <motion.h2
                   initial={{ opacity: 0, y: 20 }}
                   animate={{
@@ -100,7 +102,7 @@ export default function NavigationGrid({ excludePage }) {
                     y: hideTextInThisBox ? -10 : 0,
                   }}
                   transition={{ duration: 0.3 }}
-                  className="text-xl md:text-xl lg:text-2xl font-light font-display text-heading text-center px-4"
+                  className="text-xl md:text-xl lg:text-2xl font-light font-display text-heading group-hover:text-green-900 transition-colors duration-400 text-center px-4"
                 >
                   {option.label}
                 </motion.h2>
