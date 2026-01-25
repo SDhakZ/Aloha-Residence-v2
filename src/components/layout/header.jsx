@@ -136,7 +136,7 @@ export default function Header() {
                         <li key={item.label}>
                           <Link
                             to={item.href}
-                            className="text-base font-body text-gray-600 tracking-widest hover:text-gray-900 font-light transition-colors "
+                            className="text-xs font-display text-gray-600 tracking-widest hover:text-gray-900 font-light transition-colors "
                             onClick={() => setIsMenuOpen(false)}
                           >
                             {item.label}
