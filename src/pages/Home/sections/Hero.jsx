@@ -19,12 +19,12 @@ export default function Hero() {
         {/* Background Layer */}
         <div className="absolute inset-0 z-0">
           <img
-            src="/images/hero-background-mobile.webp"
+            src="/images/home/hero-background-mobile.webp"
             alt="Sky background"
             className="w-full h-full object-cover md:hidden"
           />
           <img
-            src="/images/hero-background.webp"
+            src="/images/home/hero-background.webp"
             alt="Sky background"
             className="hidden w-full h-full object-cover object-center sm:block"
           />
@@ -37,12 +37,12 @@ export default function Hero() {
           style={{ y: buildingY }}
         >
           <img
-            src="/images/hero-building-mobile.webp"
+            src="/images/home/hero-building-mobile.webp"
             alt="Building"
             className="w-full h-full object-contain object-bottom sm:hidden"
           />
           <img
-            src="/images/hero-building.webp"
+            src="/images/home/hero-building.webp"
             alt="Building"
             className="hidden w-full h-full object-contain object-bottom sm:block"
           />

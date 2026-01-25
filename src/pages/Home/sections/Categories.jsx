@@ -10,20 +10,20 @@ export default function ExploreSection() {
       title: "RESIDENCES",
       description:
         "Residences that reflect your active and inspired lifestyle.",
-      image: "/images/residence.webp",
+      image: "/images/home/residence.webp",
       bg: "#e6e3d4",
     },
     {
       title: "AMENITIES",
       description:
         "World-class amenities designed for modern living and leisure.",
-      image: "/images/amenities.webp",
+      image: "/images/home/amenities.webp",
       bg: "#B6CDB7",
     },
     {
       title: "LAYOUTS",
       description: "Contemporary design that blends luxury with functionality.",
-      image: "/images/layouts.webp",
+      image: "/images/home/layouts.webp",
       bg: "#dcd7cc",
     },
   ];

@@ -17,7 +17,7 @@ export default function PeacefulLiving() {
         {/* IMAGE */}
         <div className="relative z-0">
           <img
-            src="/images/peaceful-living.webp"
+            src="/images/home/peaceful-living.webp"
             alt="Peaceful Living at the City's Core"
             className="w-full h-auto sm:h-96 md:h-auto object-cover"
           />

@@ -30,7 +30,7 @@ export default function LivingSpace() {
           className="hidden md:block overflow-hidden"
         >
           <img
-            src="/images/living-space.webp"
+            src="/images/home/living-space.webp"
             alt="Living Space"
             className="w-full h-full object-cover"
           />
