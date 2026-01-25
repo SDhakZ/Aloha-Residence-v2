@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import { layoutConfig } from "../../config/layoutConfig";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Dialog, DialogContent } from "../../components/ui/dialog";
