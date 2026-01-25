@@ -2,7 +2,7 @@ import Hero from "./sections/Hero";
 import Categories from "./sections/Categories";
 import LivingSpace from "./sections/LivingSpace";
 import PeacefulLiving from "./sections/PeacefulLiving";
-import Layouts from "../Layouts/Layouts";
+import LayoutViewer from "../Layouts/sections/LayoutViewer";
 import LogoBanner from "@/components/common/LogoBanner";
 
 export default function Home() {
@@ -13,7 +13,7 @@ export default function Home() {
       <LogoBanner />
       <LivingSpace />
       <PeacefulLiving />
-      <Layouts />
+      <LayoutViewer />
 
       {/* Other sections will go here */}
     </div>

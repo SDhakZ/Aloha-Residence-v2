@@ -22,3 +22,15 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment variables files
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env
+
+# Mac system files
+.AppleDouble
+.LSOverride 
+

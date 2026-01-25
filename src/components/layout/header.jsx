@@ -14,7 +14,7 @@ export default function Header() {
     { label: "HOME", href: "/" },
     { label: "RESIDENCES", href: "/residence" },
     { label: "AMENITIES", href: "/amenities" },
-    { label: "BUILDING", href: "/building" },
+    { label: "LAYOUTS", href: "/layouts" },
     { label: "COMMUNITY", href: "/community" },
   ];
 
