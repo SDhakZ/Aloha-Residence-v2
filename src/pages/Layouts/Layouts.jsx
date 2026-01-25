@@ -72,24 +72,41 @@ const Layouts = () => {
   return (
     <section className={`${layoutConfig.padding.md} bg-white py-6 md:py-8 `}>
       {/* Banner with Overlay */}
-      <div className="relative w-full mb-12 overflow-x-hidden">
+      <motion.div
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="relative w-full mb-12 overflow-x-hidden"
+      >
         <img
           src="/images/layouts-header.webp"
           alt="Layouts Header"
           className="w-full h-56 md:h-100 overflow-x-clip object-cover"
         />
         <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-          <h1 className="text-3xl md:text-4xl font-display text-white tracking-wider">
+          <motion.h1
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="text-3xl md:text-4xl font-display text-white tracking-wider"
+          >
             LAYOUTS
-          </h1>
+          </motion.h1>
         </div>
-      </div>
+      </motion.div>
       <div className="flex flex-col lg:flex-row gap-8">
         {/* Left: Navigation */}
-        <nav className="flex lg:flex-col lg:w-64 h-min shrink-0 flex-row gap-2 bg-[#F5F5F1] p-2">
+        <motion.nav
+          initial={{ opacity: 0, x: -30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="flex lg:flex-col lg:w-64 h-min shrink-0 flex-row gap-2 bg-[#F5F5F1] p-2"
+        >
           {layoutsData.map((layout, idx) => (
-            <button
+            <motion.button
               key={layout.id}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
               className={`border-b-4 lg:border-l-4 lg:border-b-0 w-full cursor-pointer px-2 md:px-5 py-4 text-center lg:text-left text-xs md:text-sm font-medium transition-all ${
                 selectedLayout === idx
                   ? " bg-[#E6E1D7] border-[#1f3a32] font-regular text-gray-900"
@@ -98,39 +115,73 @@ const Layouts = () => {
               onClick={() => setSelectedLayout(idx)}
             >
               {window.innerWidth < 1024 ? layout.abvName : layout.name}
-            </button>
+            </motion.button>
           ))}
-        </nav>
+        </motion.nav>
 
         {/* Middle: Info */}
-        <article className="flex-1">
-          <h2 className="mb-4 text-base leading-loose font-display font-semibold uppercase tracking-wider text-heading">
+        <motion.article
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          key={current.id}
+          className="flex-1"
+        >
+          <motion.h2
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="mb-4 text-base leading-loose font-display font-semibold uppercase tracking-wider text-heading"
+          >
             {current.name}
-          </h2>
-          <p className="mb-6 text-base leading-8 text-body">
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.1 }}
+            className="mb-6 text-base leading-8 text-body"
+          >
             {current.description}
-          </p>
-          <a
+          </motion.p>
+          <motion.a
             href="#"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.2 }}
+            whileHover={{ x: 4 }}
             className="inline-block  text-sm font-extralight text-gray-600 transition-colors "
           >
             {current.cta} →
-          </a>
-        </article>
+          </motion.a>
+        </motion.article>
 
         {/* Right: Image with Rotated Label */}
-        <div className="relative flex flex-2 flex-col items-center self-start">
-          <img
-            src={current.image}
-            alt={current.type}
-            className="w-full rounded object-contain cursor-pointer hover:opacity-90 transition-opacity"
-            onClick={() => setIsModalOpen(true)}
-          />
+        <motion.div
+          initial={{ opacity: 0, x: 30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="relative flex flex-2 flex-col items-center self-start"
+        >
+          <AnimatePresence mode="wait">
+            <motion.img
+              key={current.id}
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ duration: 0.4 }}
+              src={current.image}
+              alt={current.type}
+              className="w-full rounded object-contain cursor-pointer hover:opacity-90 transition-opacity"
+              onClick={() => setIsModalOpen(true)}
+            />
+          </AnimatePresence>
 
           {/* Navigation Arrows */}
           <div className="flex items-center justify-between w-full mt-4 px-4">
-            <button
+            <motion.button
               onClick={goToPrevious}
+              whileHover={{ scale: 1.05, x: -4 }}
+              whileTap={{ scale: 0.95 }}
               className="group cursor-pointer flex items-center gap-2 transition-all"
               aria-label="Previous layout"
             >
@@ -138,10 +189,12 @@ const Layouts = () => {
               <span className="text-xs tracking-widest font-light text-gray-900 whitespace-nowrap">
                 PREVIOUS
               </span>
-            </button>
+            </motion.button>
 
-            <button
+            <motion.button
               onClick={goToNext}
+              whileHover={{ scale: 1.05, x: 4 }}
+              whileTap={{ scale: 0.95 }}
               className="group cursor-pointer flex items-center gap-2 transition-all"
               aria-label="Next layout"
             >
@@ -149,9 +202,9 @@ const Layouts = () => {
                 NEXT
               </span>
               <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-            </button>
+            </motion.button>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* Image Modal */}

@@ -55,7 +55,7 @@ export default function Hero() {
           className={`flex justify-center md:justify-end h-full w-full overflow-hidden`}
         >
           <motion.img
-            src="/images/residence-hero.webp"
+            src="/images/residence/residence-hero.webp"
             alt="Residence Hero"
             initial={{ opacity: 0, scale: 1.1 }}
             animate={{ opacity: 1, scale: 1 }}
