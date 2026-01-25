@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion } from "motion/react";
+import { href } from "react-router-dom";
 
 export default function ExploreSection() {
   const [hoveredIndex, setHoveredIndex] = useState(null);
@@ -12,6 +13,7 @@ export default function ExploreSection() {
         "Residences that reflect your active and inspired lifestyle.",
       image: "/images/home/residence.webp",
       bg: "#e6e3d4",
+      href: "/residence",
     },
     {
       title: "AMENITIES",
@@ -19,12 +21,14 @@ export default function ExploreSection() {
         "World-class amenities designed for modern living and leisure.",
       image: "/images/home/amenities.webp",
       bg: "#B6CDB7",
+      href: "/amenities",
     },
     {
       title: "LAYOUTS",
       description: "Contemporary design that blends luxury with functionality.",
       image: "/images/home/layouts.webp",
       bg: "#dcd7cc",
+      href: "/layouts",
     },
   ];
 
@@ -134,10 +138,10 @@ export default function ExploreSection() {
                     </p>
 
                     <a
-                      href="#"
+                      href={category.href}
                       className="inline-flex items-center gap-2 uppercase tracking-widest text-gray-900 border-b border-gray-900 pb-1 w-fit"
                     >
-                      View Availability <span>→</span>
+                      View <span>→</span>
                     </a>
                   </motion.div>
                 </div>

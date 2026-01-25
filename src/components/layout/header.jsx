@@ -15,10 +15,13 @@ export default function Header() {
     { label: "RESIDENCES", href: "/residence" },
     { label: "AMENITIES", href: "/amenities" },
     { label: "LAYOUTS", href: "/layouts" },
-    { label: "COMMUNITY", href: "/community" },
+    { label: "CONTACT", href: "/contact" },
   ];
 
-  const footerLinks = [{ label: "Contact", href: "/contact" }];
+  const footerLinks = [
+    { label: "Privacy Policy", href: "/privacy-policy" },
+    { label: "Terms and Conditions", href: "/terms-and-conditions" },
+  ];
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -80,10 +83,10 @@ export default function Header() {
 
         <div className="absolute right-8">
           <Link
-            to="/inquire"
+            to="/contact"
             className="text-sm text-gray-600 tracking-widest hover:text-gray-900 transition-colors"
           >
-            Inquire
+            Contact
           </Link>
         </div>
       </div>
@@ -106,37 +109,58 @@ export default function Header() {
               animate="visible"
               exit="exit"
             >
-              <div className={`flex gap-16 ${layoutConfig.padding.lg} py-8`}>
-                <div className="flex-1">
-                  <ul className="space-y-6">
-                    {menuItems.map((item) => (
-                      <li key={item.label}>
-                        <Link
-                          to={item.href}
-                          className="text-xs font-display  text-gray-800 tracking-wider hover:text-green-800  transition-colors "
-                          onClick={() => setIsMenuOpen(false)}
-                        >
-                          {item.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
+              <div
+                className={`flex flex-col lg:flex-row gap-8 lg:gap-20 ${layoutConfig.padding.lg} py-8`}
+              >
+                {/* Left Half: Menu Items and Footer Links */}
+                <div className="w-full lg:w-1/2 flex flex-col md:flex-row gap-8 lg:gap-20">
+                  <div className="flex-1 max-w-fit">
+                    <ul className="space-y-3">
+                      {menuItems.map((item) => (
+                        <li className="py-2" key={item.label}>
+                          <Link
+                            to={item.href}
+                            className="text-xs py-2 h-full w-full font-display  text-gray-800 tracking-wider hover:text-green-800  transition-colors "
+                            onClick={() => setIsMenuOpen(false)}
+                          >
+                            {item.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div>
+                    <ul className="space-y-4">
+                      {footerLinks.map((item) => (
+                        <li key={item.label}>
+                          <Link
+                            to={item.href}
+                            className="text-base font-body text-gray-600 tracking-widest hover:text-gray-900 font-light transition-colors "
+                            onClick={() => setIsMenuOpen(false)}
+                          >
+                            {item.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
 
-                <div className="flex-1">
-                  <ul className="space-y-4">
-                    {footerLinks.map((item) => (
-                      <li key={item.label}>
-                        <Link
-                          to={item.href}
-                          className="text-xs font-display text-gray-600 tracking-widest hover:text-gray-900 transition-colors "
-                          onClick={() => setIsMenuOpen(false)}
-                        >
-                          {item.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
+                {/* Right Half: Image Section */}
+                <div className="w-full lg:w-1/2">
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.6, delay: 0.2 }}
+                    className="w-full h-auto"
+                  >
+                    <img
+                      src="/menu.jpeg"
+                      alt="Menu showcase"
+                      className="w-full h-62.5  object-cover "
+                    />
+                  </motion.div>
                 </div>
               </div>
             </motion.nav>

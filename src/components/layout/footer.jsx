@@ -113,8 +113,22 @@ export default function Footer() {
           <div className="flex flex-col items-center md:items-start">
             <h3 className="text-lg font-semibold mb-5">Legals</h3>
             <ul className="space-y-3 text-gray-600 text-base">
-              <li>Privacy Policy</li>
-              <li>Terms & Conditions</li>
+              <li>
+                <a
+                  href="/privacy-policy"
+                  className="hover:text-accent-green transition-colors"
+                >
+                  Privacy Policy
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/terms-and-conditions"
+                  className="hover:text-accent-green transition-colors"
+                >
+                  Terms & Conditions
+                </a>
+              </li>
             </ul>
           </div>
         </div>
