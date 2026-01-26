@@ -47,6 +47,7 @@ export default function QuietLuxury() {
               <img
                 src="/images/residence/quiet-luxury-lounge.webp"
                 alt="Quiet Luxury - Lounge"
+                title="Luxury Lounge Interior"
                 className="w-full h-full md:h-61 object-cover cursor-pointer"
               />
             </motion.div>
@@ -63,6 +64,7 @@ export default function QuietLuxury() {
             <img
               src="/images/residence/quiet-luxury-bedroom.webp"
               alt="Quiet Luxury - Master Bedroom"
+              title="Luxury Master Bedroom Design"
               className="w-full h-full object-cover cursor-pointer"
             />
           </motion.div>

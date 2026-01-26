@@ -32,6 +32,7 @@ export default function LivingSpace() {
           <img
             src="/images/home/living-space.webp"
             alt="Living Space"
+            title="Modern Living Space Design"
             className="w-full h-full object-cover"
           />
         </motion.div>

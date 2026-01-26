@@ -18,6 +18,7 @@ export default function LayoutInfo() {
             <img
               src="/images/layouts/floor-plan-overview.webp"
               alt="First, Second and Third Floor Plan"
+              title="Detailed Floor Plans"
               className="w-full h-auto rounded object-contain"
             />
           </motion.div>
@@ -87,6 +88,7 @@ export default function LayoutInfo() {
             <img
               src="/images/layouts/top-view.webp"
               alt="Top View of Aloha Residence"
+              title="Aerial Top View Layout"
               className="w-full h-auto rounded object-contain"
             />
           </motion.div>

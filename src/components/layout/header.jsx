@@ -76,7 +76,11 @@ export default function Header() {
         </button>
 
         <div className="flex-1 flex justify-center">
-          <a href="/" className="flex items-center justify-center">
+          <a
+            href="/"
+            className="flex items-center justify-center"
+            title="Aloha Residence - Home"
+          >
             <LogoMinimal />
           </a>
         </div>
@@ -85,6 +89,7 @@ export default function Header() {
           <Link
             to="/contact"
             className="text-sm text-gray-600 tracking-widest hover:text-gray-900 transition-colors"
+            title="Contact Aloha Residence"
           >
             Contact
           </Link>

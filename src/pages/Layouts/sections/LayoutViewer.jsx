@@ -78,6 +78,7 @@ const LayoutViewer = () => {
         <motion.img
           src="/images/layouts/layouts-header.webp"
           alt="Layouts Header"
+          title="Residence Layouts Overview"
           className="w-full h-56 md:h-100 overflow-x-clip object-cover"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

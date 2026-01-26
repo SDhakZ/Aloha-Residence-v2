@@ -50,6 +50,7 @@ export default function PenthouseCollection() {
           <img
             src="/images/residence/penthouse.webp"
             alt="Penthouse Collection"
+            title="Luxury Penthouse Collection"
             className="w-full h-full lg:h-72  md:object-cover cursor-pointer"
           />
         </motion.div>

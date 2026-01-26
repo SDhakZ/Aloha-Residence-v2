@@ -311,20 +311,33 @@ function ContactForm() {
                     <a
                       href="mailto:info@alohainn.com"
                       className="hover:underline"
+                      title="Email Aloha Residence"
                     >
                       info@alohainn.com
                     </a>
                     <br />
                     Tel:{" "}
-                    <a href="tel:+9775522796" className="hover:underline">
+                    <a
+                      href="tel:+9775522796"
+                      className="hover:underline"
+                      title="Call Aloha Residence - 5522796"
+                    >
                       5522796
                     </a>
                     ,{" "}
-                    <a href="tel:+9775526414" className="hover:underline">
+                    <a
+                      href="tel:+9775526414"
+                      className="hover:underline"
+                      title="Call Aloha Residence - 5526414"
+                    >
                       5526414
                     </a>{" "}
                     <br /> Fax:{" "}
-                    <a href="fax:+9775524571" className="hover:underline">
+                    <a
+                      href="fax:+9775524571"
+                      className="hover:underline"
+                      title="Fax Aloha Residence - 5524571"
+                    >
                       5524571
                     </a>
                     <br />

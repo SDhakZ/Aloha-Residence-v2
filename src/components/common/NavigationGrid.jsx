@@ -22,18 +22,21 @@ export default function NavigationGrid({ excludePage }) {
       label: "VIEW RESIDENCE",
       image: "./images/navigation/residence.webp",
       href: "/residence",
+      title: "Explore Luxury Residences & Penthouses",
     },
     {
       id: "amenities",
       label: "VIEW AMENITIES",
       image: "./images/navigation/amenities.webp",
       href: "/amenities",
+      title: "Discover World-Class Amenities & Facilities",
     },
     {
       id: "layouts",
       label: "VIEW LAYOUTS",
       image: "./images/navigation/layouts.webp",
       href: "/layouts",
+      title: "View Apartment Layouts & Floor Plans",
     },
   ];
 
@@ -70,6 +73,9 @@ export default function NavigationGrid({ excludePage }) {
               className={`relative h-50 md:h-80 lg:h-96 overflow-hidden cursor-pointer group ${
                 index === 0 ? "md:border-r-2 border-b-2 border-gray-100" : ""
               }`}
+              role="link"
+              tabIndex={0}
+              title={option.title}
             >
               {/* Background Image - Shows in opposite box when hovered (desktop only) */}
               {!isMobile && (

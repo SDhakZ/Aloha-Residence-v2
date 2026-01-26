@@ -26,11 +26,13 @@ export default function Hero() {
           <img
             src="/images/home/hero-background-mobile.webp"
             alt="Sky background"
+            title="Aloha Residence Hero Background"
             className="w-full h-full object-cover md:hidden"
           />
           <img
             src="/images/home/hero-background.webp"
             alt="Sky background"
+            title="Aloha Residence Hero Background"
             className="hidden w-full h-full object-cover object-center sm:block"
           />
           <div className="absolute inset-0 bg-linear-to-b from-transparent via-transparent to-black/20"></div>
@@ -44,11 +46,13 @@ export default function Hero() {
           <img
             src="/images/home/hero-building-mobile.webp"
             alt="Building"
+            title="Luxury Building Architecture"
             className="w-full h-full object-contain object-bottom sm:hidden"
           />
           <img
             src="/images/home/hero-building.webp"
             alt="Building"
+            title="Luxury Building Architecture"
             className="hidden w-full h-full object-contain object-bottom sm:block"
           />
         </motion.div>

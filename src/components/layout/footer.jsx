@@ -22,6 +22,7 @@ export default function Footer() {
                 <a
                   className="hover:text-accent-green transition-colors"
                   href="/"
+                  title="Home - Aloha Residence"
                 >
                   Home
                 </a>
@@ -30,6 +31,7 @@ export default function Footer() {
                 <a
                   className="hover:text-accent-green transition-colors"
                   href="/residence"
+                  title="Luxury Residences & Penthouses"
                 >
                   Residence
                 </a>
@@ -38,6 +40,7 @@ export default function Footer() {
                 <a
                   className="hover:text-accent-green transition-colors"
                   href="/amenities"
+                  title="Luxury Amenities & Facilities"
                 >
                   Amenities
                 </a>
@@ -46,6 +49,7 @@ export default function Footer() {
                 <a
                   className="hover:text-accent-green transition-colors"
                   href="/layouts"
+                  title="Apartment Layouts & Floor Plans"
                 >
                   Layouts
                 </a>
@@ -54,6 +58,7 @@ export default function Footer() {
                 <a
                   className="hover:text-accent-green transition-colors"
                   href="/contacts"
+                  title="Contact Aloha Residence"
                 >
                   Contacts
                 </a>
@@ -70,6 +75,7 @@ export default function Footer() {
                   <a
                     rel="noopener noreferrer"
                     href="https://maps.app.goo.gl/tU7tyWEoLYehp4ZX7"
+                    title="Aloha Residence Location - Jawalakhel, Lalitpur"
                   >
                     Jawalakhel, Lalitpur
                   </a>
@@ -85,6 +91,7 @@ export default function Footer() {
                   <a
                     className="cursor-pointer hover:text-accent-green transition-colors"
                     href="mailto:info@alohainn.com"
+                    title="Email Aloha Residence"
                   >
                     info@alohainn.com
                   </a>
@@ -94,6 +101,7 @@ export default function Footer() {
                   <a
                     className="cursor-pointer hover:text-accent-green transition-colors"
                     href="tel:+975522796"
+                    title="Call Aloha Residence - 5522796"
                   >
                     5522796
                   </a>
@@ -101,6 +109,7 @@ export default function Footer() {
                   <a
                     className="cursor-pointer hover:text-accent-green transition-colors"
                     href="tel:+975526414"
+                    title="Call Aloha Residence - 5526414"
                   >
                     5526414
                   </a>{" "}
@@ -115,6 +124,7 @@ export default function Footer() {
             <ul className="space-y-3 text-gray-600 text-base">
               <li>
                 <a
+                  title="Privacy Policy - Aloha Residence"
                   href="/privacy-policy"
                   className="hover:text-accent-green transition-colors"
                 >
@@ -123,6 +133,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
+                  title="Terms & Conditions - Aloha Residence"
                   href="/terms-and-conditions"
                   className="hover:text-accent-green transition-colors"
                 >
