@@ -113,7 +113,7 @@ export default function AmenitiesFeatures() {
                 key={index}
                 onViewportEnter={() => setActiveIndex(index)}
                 viewport={{ margin: "-30% 0px -30% 0px" }}
-                className="pl-12 pr-10 border-l-4 border-amber-400 bg-white min-h-80 flex flex-col justify-center"
+                className="pl-12 pr-10 border-l-4 border-accent-green bg-white min-h-80 flex flex-col justify-center"
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5 }}

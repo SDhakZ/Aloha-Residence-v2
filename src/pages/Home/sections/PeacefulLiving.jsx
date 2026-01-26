@@ -37,11 +37,11 @@ export default function PeacefulLiving() {
         {/* CTA */}
         <div className="flex justify-center mt-10">
           <motion.a
-            href="#"
+            href="/contact"
             whileHover={{ scale: 1.05 }}
             className="inline-flex font-light items-center gap-2 uppercase tracking-[0.25em] text-white/90  pb-2 text-sm md:text-sm"
           >
-            Learn More <span>→</span>
+            Contact <span>→</span>
           </motion.a>
         </div>
       </div>

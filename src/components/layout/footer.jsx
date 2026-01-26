@@ -57,10 +57,10 @@ export default function Footer() {
               <li>
                 <a
                   className="hover:text-accent-green transition-colors"
-                  href="/contacts"
+                  href="/contact"
                   title="Contact Aloha Residence"
                 >
-                  Contacts
+                  Contact
                 </a>
               </li>
             </ul>
@@ -74,6 +74,7 @@ export default function Footer() {
                 <li className="cursor-pointer hover:text-accent-green transition-colors">
                   <a
                     rel="noopener noreferrer"
+                    target="_blank"
                     href="https://maps.app.goo.gl/tU7tyWEoLYehp4ZX7"
                     title="Aloha Residence Location - Jawalakhel, Lalitpur"
                   >
