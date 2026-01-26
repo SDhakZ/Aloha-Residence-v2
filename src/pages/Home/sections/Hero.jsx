@@ -1,22 +1,48 @@
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { layoutConfig } from "../../../config/layoutConfig";
 
 export default function Hero() {
   const containerRef = useRef(null);
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 640);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 640);
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end center"],
   });
 
-  const buildingY = useTransform(scrollYProgress, [0, 1], [0, 30]);
-  const backgroundY = useTransform(scrollYProgress, [0, 1], [0, -30]);
-  const buildiningScale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
-  const backgroundScale = useTransform(scrollYProgress, [0, 1], [1.1, 1]);
+  // Always call hooks (required by React rules)
+  // Then conditionally set the values
+  const buildingYAnimated = useTransform(scrollYProgress, [0, 1], [0, 50]);
+  const backgroundYAnimated = useTransform(scrollYProgress, [0, 1], [0, -30]);
+  const buildiningScaleAnimated = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [1, 1.1],
+  );
+  const backgroundScaleAnimated = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [1.1, 1],
+  );
+
+  // Use animated values on desktop, static values on mobile
+  const buildingY = isMobile ? 0 : buildingYAnimated;
+  const backgroundY = isMobile ? 0 : backgroundYAnimated;
+  const buildiningScale = isMobile ? 1 : buildiningScaleAnimated;
+  const backgroundScale = isMobile ? 1 : backgroundScaleAnimated;
   return (
     <section className={`sm:px-8 sm:mt-8`} ref={containerRef}>
       <div
-        className={`${layoutConfig.padding.md} relative w-full h-[60svh] sm:h-[82svh] overflow-hidden `}
+        className={`${layoutConfig.padding.md} relative w-full h-[50svh] sm:h-[82svh] overflow-hidden `}
       >
         {/* Background Layer */}
         <motion.div

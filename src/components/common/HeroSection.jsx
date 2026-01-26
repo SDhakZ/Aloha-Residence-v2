@@ -51,7 +51,7 @@ export default function HeroSection({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="text-3xl md:text-5xl lg:text-5xl font-light leading-relaxed font-display text-heading"
+            className="text-2xl md:text-4xl lg:text-5xl font-light leading-relaxed font-display text-heading"
           >
             {title}
           </motion.h1>

@@ -17,7 +17,7 @@ export default function PenthouseCollection() {
           transition={{ duration: 0.8, delay: 0.1 }}
           className="text-center mb-8 md:mb-12"
         >
-          <h2 className="text-4xl md:text-4xl leading-relaxed lg:text-6xl font-light font-display text-white tracking-wider">
+          <h2 className="text-2xl md:text-4xl leading-relaxed lg:text-6xl font-light font-display text-white tracking-wider">
             PENTHOUSE COLLECTION
           </h2>
         </motion.div>
@@ -44,14 +44,22 @@ export default function PenthouseCollection() {
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="mb-12 px-20 md:mb-16 overflow-hidden"
+          className="mb-12 px-6 md:px-20 md:mb-16 overflow-hidden"
           whileHover={{ scale: 1.01 }}
         >
+          {/* Mobile Image */}
+          <img
+            src="/images/residence/penthouse-mobile.webp"
+            alt="Penthouse Collection"
+            title="Luxury Penthouse Collection"
+            className="w-full h-full md:hidden lg:h-72 object-cover cursor-pointer"
+          />
+          {/* Desktop Image */}
           <img
             src="/images/residence/penthouse.webp"
             alt="Penthouse Collection"
             title="Luxury Penthouse Collection"
-            className="w-full h-full lg:h-72  md:object-cover cursor-pointer"
+            className="hidden w-full h-full md:block lg:h-72 md:object-cover cursor-pointer"
           />
         </motion.div>
 

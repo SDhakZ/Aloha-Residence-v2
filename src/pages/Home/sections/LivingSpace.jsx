@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 export default function LivingSpace() {
   return (
     <section className="w-full">
-      <div className="grid grid-cols-1 md:grid-cols-2 h-[90svh] text-heading">
+      <div className="grid grid-cols-1 md:grid-cols-2 md:h-[90svh] text-heading">
         {/* Left side - Content */}
         <motion.div
           initial={{ opacity: 0, x: -50 }}
@@ -11,7 +11,7 @@ export default function LivingSpace() {
           transition={{ duration: 0.6 }}
           className="flex flex-col justify-center px-8 sm:px-12 md:px-16 py-12 md:py-0 bg-white"
         >
-          <h2 className="text-4xl md:text-5xl font-light mb-6 font-display leading-relaxed">
+          <h2 className="text-2xl md:text-5xl font-light mb-6 font-display leading-relaxed">
             Refined Living Spaces
           </h2>
           <p className="text-body text-lg leading-relaxed max-w-md">
@@ -27,7 +27,7 @@ export default function LivingSpace() {
           initial={{ opacity: 0, x: 50 }}
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6 }}
-          className="hidden md:block overflow-hidden"
+          className=" md:block overflow-hidden"
         >
           <img
             src="/images/home/living-space.webp"

@@ -61,7 +61,7 @@ export default function TermsAndConditions() {
           transition={{ duration: 0.6 }}
           className="mb-16"
         >
-          <h1 className="text-4xl md:text-5xl font-display font-light text-heading mb-6">
+          <h1 className="text-2xl md:text-5xl font-display font-light text-heading mb-6">
             Terms and Conditions
           </h1>
           <p className="text-base md:text-lg text-body font-light leading-relaxed">

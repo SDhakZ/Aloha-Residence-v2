@@ -64,7 +64,7 @@ export default function Header() {
       >
         <button
           ref={toggleButtonRef}
-          className="absolute cursor-pointer left-8 flex flex-col gap-1.5"
+          className="absolute cursor-pointer  flex flex-col gap-1.5"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label="Toggle menu"
         >
@@ -85,7 +85,7 @@ export default function Header() {
           </a>
         </div>
 
-        <div className="absolute right-8">
+        <div className="absolute right-6 md:right-8">
           <Link
             to="/contact"
             className="text-sm text-gray-600 tracking-widest hover:text-gray-900 transition-colors"

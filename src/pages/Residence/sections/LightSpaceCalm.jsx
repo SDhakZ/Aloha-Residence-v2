@@ -8,7 +8,7 @@ export default function LightSpaceCalm() {
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       transition={{ duration: 0.8 }}
-      className={`w-full ${layoutConfig.padding.md} bg[url(./texture.png)] flex items-center h-[80svh] bg-white`}
+      className={`w-full ${layoutConfig.padding.md} bg[url(./texture.png)] flex items-center py-20 md:h-[80svh] bg-white`}
     >
       <div className="max-w-6xl mx-auto">
         {/* Center Heading */}
@@ -18,7 +18,7 @@ export default function LightSpaceCalm() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="text-center mb-8 md:mb-12"
         >
-          <h2 className="text-5xl md:text-6xl lg:text-7xl font-light font-display text-heading tracking-tight leading-tight">
+          <h2 className="text-3xl leading-relaxed md:text-6xl lg:text-7xl font-light font-display text-heading tracking-tight ">
             LIGHT. SPACE. CALM.
             <br />
           </h2>
