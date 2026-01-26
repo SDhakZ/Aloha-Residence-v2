@@ -136,7 +136,7 @@ export default function Header() {
                   </div>
 
                   <div>
-                    <ul className="space-y-4">
+                    <ul className="space-y-4 mt-1">
                       {footerLinks.map((item) => (
                         <li key={item.label}>
                           <Link
