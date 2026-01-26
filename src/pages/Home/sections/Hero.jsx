@@ -28,12 +28,16 @@ export default function Hero() {
             alt="Sky background"
             title="Aloha Residence Hero Background"
             className="w-full h-full object-cover md:hidden"
+            fetchPriority="high"
+            loading="eager"
           />
           <img
             src="/images/home/hero-background.webp"
             alt="Sky background"
             title="Aloha Residence Hero Background"
             className="hidden w-full h-full object-cover object-center sm:block"
+            fetchPriority="high"
+            loading="eager"
           />
           <div className="absolute inset-0 bg-linear-to-b from-transparent via-transparent to-black/20"></div>
         </motion.div>
@@ -48,12 +52,16 @@ export default function Hero() {
             alt="Building"
             title="Luxury Building Architecture"
             className="w-full h-full object-contain object-bottom sm:hidden"
+            fetchPriority="high"
+            loading="eager"
           />
           <img
             src="/images/home/hero-building.webp"
             alt="Building"
             title="Luxury Building Architecture"
             className="hidden w-full h-full object-contain object-bottom sm:block"
+            fetchPriority="high"
+            loading="eager"
           />
         </motion.div>
 

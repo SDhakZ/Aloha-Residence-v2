@@ -70,6 +70,8 @@ export default function HeroSection({
           <motion.img
             src={image}
             alt={title}
+            fetchPriority="high"
+            loading="eager"
             initial={!isMobile ? { opacity: 0, scale: 1.1 } : { opacity: 1 }}
             animate={!isMobile ? { opacity: 1, scale: 1 } : { opacity: 1 }}
             transition={
