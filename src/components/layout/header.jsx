@@ -58,13 +58,13 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-[#F5F5F1]">
+    <header className="sticky top-0 z-50 bg-[#F5F5F1] w-full">
       <div
-        className={`relative flex justify-between items-center ${layoutConfig.padding.md} py-6`}
+        className={`relative flex justify-between items-center ${layoutConfig.padding.md} py-6 w-full`}
       >
         <button
           ref={toggleButtonRef}
-          className="absolute cursor-pointer  flex flex-col gap-1.5"
+          className="absolute cursor-pointer left-8 flex flex-col gap-1.5"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label="Toggle menu"
         >
@@ -100,15 +100,16 @@ export default function Header() {
         {isMenuOpen && (
           <>
             <motion.div
-              className="fixed inset-0 z-40"
+              className="fixed inset-0 z-30"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsMenuOpen(false)}
+              style={{ top: "5rem" }}
             />
             <motion.nav
               ref={menuRef}
-              className={`fixed top-20 left-0 right-0 bg-white border-b border-gray-200 z-50`}
+              className={`absolute top-full left-0 right-0 bg-white border-b border-gray-200 z-40 w-full`}
               variants={navVariants}
               initial="hidden"
               animate="visible"

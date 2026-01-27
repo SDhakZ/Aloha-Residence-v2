@@ -41,7 +41,7 @@ export default function Home() {
         schemaMarkup={schemaMarkup}
       />
 
-      <div className="min-h-[200vh]">
+      <div className="min-h-[200vh] overflow-hidden">
         <Hero />
         <Categories />
         <LogoBanner />
