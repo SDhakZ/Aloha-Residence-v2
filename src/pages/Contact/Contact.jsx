@@ -5,7 +5,6 @@ import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { layoutConfig } from "@/config/layoutConfig";
 import { Loader2 } from "lucide-react";
 import { GoogleReCaptchaProvider } from "react-google-recaptcha-v3";
-import SEO from "@/components/seo/SEO";
 
 function ContactForm() {
   const form = useRef();
@@ -319,19 +318,19 @@ function ContactForm() {
                     <br />
                     Tel:{" "}
                     <a
-                      href="tel:+9775522796"
+                      href="tel:+97755422796"
                       className="hover:underline"
-                      title="Call Aloha Residence - 5522796"
+                      title="Call Aloha Residence - 5422796"
                     >
-                      5522796
+                      5422796
                     </a>
                     ,{" "}
                     <a
-                      href="tel:+9775526414"
+                      href="tel:+97755426414"
                       className="hover:underline"
-                      title="Call Aloha Residence - 5526414"
+                      title="Call Aloha Residence - 5426414"
                     >
-                      5526414
+                      5426414
                     </a>{" "}
                     <br /> Fax:{" "}
                     <a
@@ -377,16 +376,37 @@ export default function Contact() {
     <GoogleReCaptchaProvider
       reCaptchaKey={import.meta.env.VITE_APP_RECAPTCHA_SITE_KEY}
     >
-      <SEO
-        title="Contact Aloha Residence | Luxury Apartments in Nepal"
-        description="Get in touch with Aloha Residence. Contact our sales team for inquiries about luxury apartments, penthouses, and exclusive amenities in Kathmandu, Nepal."
-        keywords="contact aloha residence, luxury apartments contact, penthouse inquiry, real estate kathmandu, contact nepal real estate"
-        ogImage="/og-image.png"
-        ogTitle="Contact Aloha Residence"
-        ogDescription="Reach out to Aloha Residence for luxury apartment inquiries and information about our premium residential spaces."
-        canonical="https://aloharesidence.net/contact"
-        schemaMarkup={schemaMarkup}
-      />
+      <head>
+        <title>Contact Aloha Residence | Luxury Apartments in Nepal</title>
+        <meta
+          name="description"
+          content="Get in touch with Aloha Residence. Contact us for inquiries about luxury apartments, penthouses, and exclusive amenities in Kathmandu, Nepal."
+        />
+        <meta
+          name="keywords"
+          content="contact aloha residence, luxury apartments contact, penthouse inquiry, real estate kathmandu, contact nepal real estate"
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Aloha Residence" />
+        <meta property="og:title" content="Contact Aloha Residence" />
+        <meta
+          property="og:description"
+          content="Reach out to Aloha Residence for luxury apartment inquiries and information about our premium residential spaces."
+        />
+        <meta property="og:image" content="/og-image.png" />
+        <meta property="og:url" content="https://aloharesidence.net/contact" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Contact Aloha Residence" />
+        <meta
+          name="twitter:description"
+          content="Reach out to Aloha Residence for luxury apartment inquiries and information about our premium residential spaces."
+        />
+        <meta name="twitter:image" content="/og-image.png" />
+        <link rel="canonical" href="https://aloharesidence.net/contact" />
+        <script type="application/ld+json">
+          {JSON.stringify(schemaMarkup)}
+        </script>
+      </head>
       <ContactForm />
     </GoogleReCaptchaProvider>
   );

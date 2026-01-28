@@ -101,18 +101,18 @@ export default function Footer() {
                   Tel:{" "}
                   <a
                     className="cursor-pointer hover:text-accent-green transition-colors"
-                    href="tel:+975522796"
-                    title="Call Aloha Residence - 5522796"
+                    href="tel:+9755422796"
+                    title="Call Aloha Residence - 5422796"
                   >
-                    5522796
+                    5422796
                   </a>
                   ,{" "}
                   <a
                     className="cursor-pointer hover:text-accent-green transition-colors"
-                    href="tel:+975526414"
-                    title="Call Aloha Residence - 5526414"
+                    href="tel:+9755426414"
+                    title="Call Aloha Residence - 5426414"
                   >
-                    5526414
+                    5426414
                   </a>{" "}
                 </li>
               </ul>

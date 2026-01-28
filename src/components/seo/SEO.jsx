@@ -40,6 +40,8 @@ export default function SEO({
     updateMetaTag("og:title", ogTitle || title, true);
     updateMetaTag("og:description", ogDescription || description, true);
     updateMetaTag("og:image", ogImage, true);
+    updateMetaTag("og:type", "website", true);
+    updateMetaTag("twitter:card", "summary_large_image");
     updateMetaTag("twitter:title", ogTitle || title);
     updateMetaTag("twitter:description", ogDescription || description);
     updateMetaTag("twitter:image", ogImage);
