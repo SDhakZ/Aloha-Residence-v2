@@ -8,6 +8,7 @@ export default function Footer() {
           {/* Logo */}
           <div className="h-full flex justify-center items-center">
             <img
+              title="Logo"
               src="./logo-classic.png"
               alt="Aloha Residence"
               className="w-26 md:w-32 mb-6"

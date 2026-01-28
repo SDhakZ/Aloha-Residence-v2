@@ -61,6 +61,7 @@ export default function AmenitiesFeatures() {
                 <motion.img
                   src={item.image}
                   alt={`${item.title} amenity in Aloha Residence`}
+                  title={item.title}
                   className="w-full h-full object-contain"
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
@@ -99,6 +100,7 @@ export default function AmenitiesFeatures() {
               key={amenities[activeIndex].image}
               src={amenities[activeIndex].image}
               alt={`${amenities[activeIndex].title} amenity in Aloha Residence`}
+              title={amenities[activeIndex].title}
               className="w-full h-auto max-w-md"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}

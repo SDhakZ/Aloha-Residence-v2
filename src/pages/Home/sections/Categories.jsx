@@ -71,6 +71,7 @@ export default function ExploreSection() {
                   <img
                     src={category.image}
                     alt={category.title}
+                    title={category.title}
                     className="w-full h-full object-cover"
                   />
                 </motion.div>
@@ -128,6 +129,7 @@ export default function ExploreSection() {
                       <img
                         src={category.image}
                         alt={category.title}
+                        title={category.title}
                         className="w-full h-full object-cover"
                       />
                     </div>

@@ -50,6 +50,7 @@ export default function AmenitiesGrid() {
               <img
                 src={amenity.image}
                 alt={amenity.title}
+                title={amenity.title}
                 className="w-full h-64 md:h-80 object-cover cursor-pointer"
               />
             </motion.div>

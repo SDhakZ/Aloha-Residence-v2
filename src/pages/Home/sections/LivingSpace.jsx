@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { Image } from "@imagekit/react";
 
 export default function LivingSpace() {
   return (
@@ -29,11 +30,20 @@ export default function LivingSpace() {
           transition={{ duration: 0.6 }}
           className=" md:block overflow-hidden"
         >
-          <img
-            src="/images/home/living-space.webp"
+          <Image
+            src="Home/living-space.webp"
             alt="Living Space"
             title="Modern Living Space Design"
             className="w-full h-full object-cover"
+            width={1450}
+            height={1418}
+            transformation={[
+              {
+                quality: 100,
+                format: "auto",
+                progressive: true,
+              },
+            ]}
           />
         </motion.div>
       </div>

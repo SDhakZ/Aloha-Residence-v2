@@ -59,6 +59,7 @@ function GalleryCarousel({ images = [], autoPlay = false, showArrows = true }) {
               <Image
                 src={image.path || image.url}
                 alt={image.alt || `Gallery image ${index + 1}`}
+                title={image.alt || `Gallery image ${index + 1}`}
                 className="w-full h-full object-cover transition-transform duration-500 "
                 loading="lazy"
                 width={1936}

@@ -162,6 +162,7 @@ export default function Header() {
                     className="w-full h-auto"
                   >
                     <img
+                      title="menu showcase"
                       src="/menu.jpeg"
                       alt="Menu showcase"
                       className="w-full h-62.5  object-cover "

@@ -166,16 +166,19 @@ const LayoutViewer = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="relative flex flex-2 flex-col items-center self-start"
         >
-          <motion.img
-            key={current.image}
-            src={current.image}
-            alt={current.type}
-            className="w-full rounded object-contain cursor-pointer hover:opacity-90 transition-opacity"
-            onClick={() => setIsModalOpen(true)}
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6 }}
-          />
+          <div className="w-full aspect-video overflow-hidden rounded">
+            <motion.img
+              key={current.image}
+              src={current.image}
+              alt={current.type}
+              title={current.name}
+              className="w-full h-full object-contain cursor-pointer hover:opacity-90 transition-opacity"
+              onClick={() => setIsModalOpen(true)}
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6 }}
+            />
+          </div>
 
           {/* Navigation Arrows */}
           <motion.div
@@ -213,6 +216,7 @@ const LayoutViewer = () => {
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
         <DialogContent className="min-w-[90vw] h-[90vh] max-w-full max-h-full flex flex-col items-center justify-center p-0">
           <img
+            title={current.name}
             src={current.imageLarge}
             alt={current.type}
             className="w-full h-full rounded object-contain"

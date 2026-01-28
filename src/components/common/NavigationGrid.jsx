@@ -82,6 +82,7 @@ export default function NavigationGrid({ excludePage }) {
                 <motion.img
                   src={displayOptions[oppositeIndex].image}
                   alt={displayOptions[oppositeIndex].label}
+                  title={displayOptions[oppositeIndex].title}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: showImageInThisBox ? 1 : 0 }}
                   transition={{ duration: 0.4 }}
