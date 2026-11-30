@@ -4,6 +4,7 @@ import Header from "./components/layout/header";
 import Home from "./pages/Home/Home";
 import Footer from "./components/layout/footer";
 import SEO from "./components/seo/SEO";
+import AnalyticsChoice from "./components/common/AnalyticsChoice";
 
 const Residence = lazy(() => import("./pages/Residence/Residence"));
 const Amenities = lazy(() => import("./pages/Amenities/Amenities"));
@@ -46,17 +47,18 @@ export default function App() {
         <Suspense fallback={<div className="page-loading" role="status">Loading Aloha Residence…</div>}>
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/residence" element={<Residence />} />
-            <Route path="/amenities" element={<Amenities />} />
-            <Route path="/layouts" element={<Layouts />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/privacy-policy" element={<TermsInfo />} />
-            <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+            <Route path="/residence/" element={<Residence />} />
+            <Route path="/amenities/" element={<Amenities />} />
+            <Route path="/layouts/" element={<Layouts />} />
+            <Route path="/contact/" element={<Contact />} />
+            <Route path="/privacy-policy/" element={<TermsInfo />} />
+            <Route path="/terms-and-conditions/" element={<TermsAndConditions />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </main>
       <Footer />
+      <AnalyticsChoice />
     </>
   );
 }

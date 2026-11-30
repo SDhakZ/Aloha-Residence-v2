@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import React from "react";
 import SEO from "../../components/seo/SEO";
 import { motion as Motion, MotionConfig } from "motion/react";
@@ -23,7 +24,15 @@ export default function TermsInfo() {
         {
           title: "2.2 Usage Information",
           content:
-            "We may also gather information on how the Service is accessed and used. This may include information such as your computer's Internet Protocol address (e.g. IP address), browser type, browser version, the pages you visit, the time and date of your visit, the time spent on those pages, and other diagnostic data.",
+            "Our hosting provider processes requests to serve this website. If you allow optional analytics, Google Analytics measures visits to known website pages and successful enquiry submissions. We do not send your name, email address or message to Analytics. The Analytics tag is not loaded until you choose Allow analytics.",
+        },
+        {
+          title: "2.3 Your Analytics Choice",
+          content: "You can choose Essential only to browse without optional Analytics cookies. Reopen Cookie settings in the footer to change your choice. Withdrawing consent clears this site's Google Analytics cookies and reloads the page. Your preference is stored in this browser. Advertising storage and personalization are not enabled by this website.",
+        },
+        {
+          title: "2.4 Enquiries and Embedded Services",
+          content: "The enquiry form sends the name, email address and message you provide through EmailJS and our email provider so we can respond. Google reCAPTCHA loads when you interact with the enquiry form for verification. The Contact page also embeds a Google map, which may send connection information to Google when it loads. These services operate separately from optional Analytics.",
         },
       ],
     },
@@ -45,14 +54,15 @@ export default function TermsInfo() {
     {
       title: "6. Contact Us",
       content:
-        "If you have any questions about this Privacy Policy, please contact us at:\n• Email: info@aloharesidence.net\n• Address: Jawalakhel, Lalitpur, P.O.Box-7348, Kathmandu, Nepal\n• Phone: +977-01-5422796, 5426414",
+        "If you have questions about this Privacy Policy, please use the contact page to reach the Aloha Residence team.",
+      contactLink: true,
     },
   ];
 
   return (
     <MotionConfig reducedMotion="user">
     <section className={`${layoutConfig.padding.md} bg-white py-16 md:py-20`}>
-      <SEO title="Privacy Policy | Aloha Residence" description="Read Aloha Residence's privacy policy to learn how we collect, use, and protect your personal information." canonical="https://aloharesidence.net/privacy-policy" />
+      <SEO page="/privacy-policy/" />
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <Motion.div
@@ -65,7 +75,7 @@ export default function TermsInfo() {
             Privacy Policy
           </h1>
           <p className="text-base md:text-lg text-body font-light leading-relaxed">
-            Last updated: January 25, 2026
+            Last updated: November 30, 2026
           </p>
         </Motion.div>
 
@@ -85,6 +95,7 @@ export default function TermsInfo() {
               <p className="text-base md:text-lg text-body font-light leading-relaxed whitespace-pre-line">
                 {section.content}
               </p>
+              {section.contactLink && <Link to="/contact/" className="site-text-link">Contact Aloha Residence</Link>}
 
               {section.subsections && (
                 <div className="ml-4 md:ml-8 space-y-6">

@@ -4,11 +4,24 @@ import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath } from "node:url";
 import prerender from "@prerenderer/rollup-plugin";
 import puppeteerRenderer from "@prerenderer/renderer-puppeteer";
+import { createSitemap, pageRegistry } from "./src/config/seo.js";
 import { injectMetaTags } from "./prerender-meta.js";
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), {
+    name: "aloha-sitemap",
+    configureServer(server) {
+      server.middlewares.use((request, response, next) => {
+        if (request.url?.split("?")[0] !== "/sitemap.xml") return next();
+        response.setHeader("Content-Type", "application/xml; charset=utf-8");
+        response.end(createSitemap());
+      });
+    },
+    generateBundle() {
+      this.emitFile({ type: "asset", fileName: "sitemap.xml", source: createSitemap() });
+    },
+  }],
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
@@ -25,7 +38,6 @@ export default defineConfig({
           react: ["react", "react-dom", "react-router-dom"],
           framer: ["motion/react"],
           email: ["@emailjs/browser"],
-          recaptcha: ["react-google-recaptcha-v3"],
 
         },
         entryFileNames: "js/[name]-[hash].js",
@@ -44,15 +56,7 @@ export default defineConfig({
       },
       plugins: [
         prerender({
-          routes: [
-            "/",
-            "/residence",
-            "/amenities",
-            "/layouts",
-            "/contact",
-            "/privacy-policy",
-            "/terms-and-conditions",
-          ],
+          routes: Object.keys(pageRegistry),
           renderer: new puppeteerRenderer({
             renderAfterTime: 1000, // Wait 1 second for React to render
           }),

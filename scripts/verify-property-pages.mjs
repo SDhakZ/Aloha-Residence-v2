@@ -72,7 +72,7 @@ try {
     const state = await staticPage.evaluate(() => ({
       hidden: [...document.querySelectorAll('main h1, main h2')].filter((element) => getComputedStyle(element).opacity === "0").length,
       canonical: document.querySelectorAll('link[rel="canonical"]').length,
-      schema: JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@type'],
+      schema: JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'].find((node) => node['@type'] === 'ApartmentComplex')?.['@type'],
     }));
     assert.equal(state.hidden, 0);assert.equal(state.canonical, 1);assert.equal(state.schema, 'ApartmentComplex');
   }

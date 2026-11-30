@@ -20,8 +20,8 @@ export default function Hero() {
       </div>
       <div className="hero-caption">
         <div className="site-container hero-caption-inner">
-          <p>Fully furnished residences. Thoughtfully designed for living.</p>
-          <Link to="/residence" className="site-text-link">Explore the residences <span aria-hidden="true">↗</span></Link>
+          <p>Furnished apartments for serviced stays and long-term rentals in Jawalakhel, Lalitpur.</p>
+          <Link to="/residence/" className="site-text-link">Explore the residences <span aria-hidden="true">↗</span></Link>
         </div>
       </div>
     </section>

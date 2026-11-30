@@ -1,3 +1,4 @@
+import { contactDetails } from "../../config/contact";
 import { useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import * as Dialog from "@radix-ui/react-dialog";
@@ -6,9 +7,9 @@ import LogoMinimal from "../../assets/logo-minimal";
 
 const navigation = [
   { label: "Home", to: "/" },
-  { label: "Residences", to: "/residence" },
-  { label: "Amenities", to: "/amenities" },
-  { label: "Floor plans", to: "/layouts" },
+  { label: "Residences", to: "/residence/" },
+  { label: "Amenities", to: "/amenities/" },
+  { label: "Floor plans", to: "/layouts/" },
 ];
 
 function MobileNavigation() {
@@ -30,7 +31,7 @@ function MobileNavigation() {
             </Dialog.Close>
           </div>
           <nav aria-label="Mobile navigation">
-            {[...navigation, { label: "Contact", to: "/contact" }].map((item) => (
+            {[...navigation, { label: "Contact", to: "/contact/" }].map((item) => (
               <NavLink key={item.to} to={item.to} end={item.to === "/"} onClick={() => setOpen(false)}>
                 {item.label}
               </NavLink>
@@ -38,8 +39,8 @@ function MobileNavigation() {
           </nav>
           <div className="mobile-menu-contact">
             <p>Jawalakhel, Lalitpur, Nepal</p>
-            <a href="mailto:info@alohainn.com">info@alohainn.com</a>
-            <Link to="/privacy-policy" onClick={() => setOpen(false)}>Privacy policy</Link>
+            <a href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a>
+            <Link to="/privacy-policy/" onClick={() => setOpen(false)}>Privacy policy</Link>
           </div>
         </Dialog.Content>
       </Dialog.Portal>
@@ -61,7 +62,7 @@ export default function Header() {
           ))}
         </nav>
         <div className="header-actions">
-          <Link to="/contact" className="site-button header-enquiry">Enquire</Link>
+          <Link to="/contact/" className="site-button header-enquiry">Enquire</Link>
           <MobileNavigation key={pathname} />
         </div>
       </div>

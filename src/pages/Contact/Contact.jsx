@@ -1,395 +1,177 @@
-import React, { useRef, useState } from "react";
-import { motion as Motion, MotionConfig } from "motion/react";
+import { contactDetails } from "../../config/contact";
+import { useCallback, useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
-import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
-import { layoutConfig } from "@/config/layoutConfig";
+import ContactCaptcha from "../../components/common/ContactCaptcha";
 import { Loader2 } from "lucide-react";
-import { GoogleReCaptchaProvider } from "react-google-recaptcha-v3";
 import SEO from "../../components/seo/SEO";
+import { trackEnquiry } from "../../utils/analytics";
+import { Link } from "react-router-dom";
 
 function ContactForm() {
   const form = useRef();
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState(null);
   const [errors, setErrors] = useState({});
-  const { executeRecaptcha } = useGoogleReCaptcha();
+  const inFlight = useRef(false);
+  const verification = useRef(null);
+  const [verificationRequested, setVerificationRequested] = useState(false);
+  const onVerified = useCallback(() => setErrors(previous => {
+    const next = { ...previous };
+    delete next.captcha;
+    return next;
+  }), []);
 
-  // Sanitize input to prevent XSS attacks
-  const sanitizeInput = (input) => {
-    return input
-      .trim()
-      .replace(/[<>]/g, "") // Remove angle brackets
-      .slice(0, 500); // Limit length
-  };
-
-  // Validate email format
-  const isValidEmail = (email) => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email) && email.length <= 254;
-  };
-
-  // Validate full name
-  const isValidName = (name) => {
-    const nameRegex = /^[a-zA-Z\s'-]+$/;
-    return nameRegex.test(name) && name.length >= 2 && name.length <= 100;
-  };
-
-  // Validate message
-  const isValidMessage = (msg) => {
-    return msg.trim().length >= 10 && msg.length <= 5000;
-  };
-
-  // Validate form before submission
-  const validateForm = () => {
+  const sendEmail = async (event) => {
+    event.preventDefault();
+    if (inFlight.current) return;
+    const currentForm = form.current;
+    setMessage(null);
+    const values = Object.fromEntries(new FormData(currentForm));
+    if (values.website) return;
+    const fields = {
+      fullName: values.fullName.trim(),
+      email: values.email.trim(),
+      message: values.message.trim(),
+    };
     const newErrors = {};
-    const fullName = form.current.querySelector('input[name="fullName"]').value;
-    const email = form.current.querySelector('input[name="email"]').value;
-    const message = form.current.querySelector(
-      'textarea[name="message"]',
-    ).value;
-
-    if (!isValidName(fullName)) {
-      newErrors.fullName =
-        "Please enter a valid name (letters, spaces, hyphens, apostrophes only)";
+    if (fields.fullName.length < 2 || fields.fullName.length > 100) {
+      newErrors.fullName = "Please enter your name (2–100 characters).";
     }
-
-    if (!isValidEmail(email)) {
-      newErrors.email = "Please enter a valid email address";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email) || fields.email.length > 254) {
+      newErrors.email = "Please enter a valid email address.";
     }
-
-    if (!isValidMessage(message)) {
-      newErrors.message = "Message must be between 10 and 5000 characters";
+    if (fields.message.length < 10 || fields.message.length > 5000) {
+      newErrors.message = "Message must be between 10 and 5000 characters.";
     }
-
     setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
-
-  const sendEmail = (e) => {
-    e.preventDefault();
-    setErrors({});
-
-    // Honeypot check - if hidden field is filled, it's likely a bot
-    const honeypot = form.current.querySelector('input[name="website"]');
-    if (honeypot && honeypot.value) {
-      // Show success message but don't send - silently reject bot
-      setMessage("Form submitted successfully.");
-      form.current.reset();
-      setTimeout(() => setMessage(null), 3000);
+    if (Object.keys(newErrors).length) {
+      currentForm.elements.namedItem(Object.keys(newErrors)[0]).focus();
       return;
     }
-
-    // Validate form before submission
-    if (!validateForm()) {
+    const token = verification.current?.getToken();
+    if (!token) {
+      setVerificationRequested(true);
+      setErrors({ captcha: 'Please complete the “I’m not a robot” checkbox before sending.' });
       return;
     }
-
+    inFlight.current = true;
     setLoading(true);
-
-    // Execute reCAPTCHA v3
-    if (!executeRecaptcha) {
-      console.log("reCAPTCHA not yet available");
+    let sending = false;
+    try {
+      // A detached form preserves the submitted values without mutating the
+      // visitor's inputs or leaving token elements behind after a failed send.
+      const submission = document.createElement("form");
+      for (const [name, value] of Object.entries({ ...fields, 'g-recaptcha-response': token })) {
+        const input = document.createElement("input");
+        input.name = name;
+        input.value = value;
+        submission.appendChild(input);
+      }
+      sending = true;
+      await emailjs.sendForm(
+        import.meta.env.VITE_APP_EMAIL_SERVICE_KEY,
+        import.meta.env.VITE_APP_EMAIL_TEMPLATE_KEY,
+        submission,
+        { publicKey: import.meta.env.VITE_APP_EMAIL_SECRET_KEY },
+      );
+      setMessage({ type: "success", text: "Thank you. Your enquiry has been sent." });
+      trackEnquiry();
+      currentForm.reset();
+    } catch {
+      setMessage({
+        type: "error",
+        text: sending
+          ? "We couldn’t confirm delivery. Your message is still here. Please try again later or email us directly."
+          : "Verification couldn’t complete. Your message is still here. Please try again or email us directly.",
+      });
+    } finally {
+      verification.current?.reset();
+      inFlight.current = false;
       setLoading(false);
-      return;
     }
-
-    executeRecaptcha("submit").then((token) => {
-      // Sanitize form inputs before sending
-      const fullNameField = form.current.querySelector(
-        'input[name="fullName"]',
-      );
-      const emailField = form.current.querySelector('input[name="email"]');
-      const messageField = form.current.querySelector(
-        'textarea[name="message"]',
-      );
-
-      fullNameField.value = sanitizeInput(fullNameField.value);
-      emailField.value = sanitizeInput(emailField.value);
-      messageField.value = sanitizeInput(messageField.value);
-
-      // Add reCAPTCHA token to form
-      const recaptchaInput = document.createElement("input");
-      recaptchaInput.type = "hidden";
-      recaptchaInput.name = "recaptcha_token";
-      recaptchaInput.value = token;
-      form.current.appendChild(recaptchaInput);
-
-      emailjs
-        .sendForm(
-          import.meta.env.VITE_APP_EMAIL_SERVICE_KEY,
-          import.meta.env.VITE_APP_EMAIL_TEMPLATE_KEY,
-          form.current,
-          import.meta.env.VITE_APP_EMAIL_SECRET_KEY,
-        )
-        .then(
-          (result) => {
-            console.log("Email sent successfully:", result.text);
-            setLoading(false);
-            setMessage("Form submitted successfully.");
-            form.current.reset();
-            // Remove reCAPTCHA token input
-            recaptchaInput.remove();
-            // Popup will disappear after 3 seconds
-            setTimeout(() => setMessage(null), 3000);
-          },
-          (error) => {
-            console.log("Email send error:", error.text);
-            setLoading(false);
-            setMessage("Something went wrong. Please try again later.");
-            // Remove reCAPTCHA token input
-            recaptchaInput.remove();
-            // Popup will disappear after 3 seconds
-            setTimeout(() => setMessage(null), 3000);
-          },
-        );
-    });
   };
 
   return (
-    <section className={`${layoutConfig.padding.md} bg-white py-16 md:py-20`}>
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
+    <section className="site-container contact-page">
+      <header className="contact-intro">
+        <h1>Let’s plan your stay.</h1>
+        <p>Contact Aloha Residence for serviced stays and long-term rentals in Jawalakhel, Lalitpur. Tell us what you have in mind.</p>
+      </header>
 
-        {/* Main Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
-          {/* Left: Form */}
-          <Motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <Motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="mb-8"
-            >
-              <h1 className="text-4xl md:text-4xl font-display font-light text-heading mb-8">
-                CONTACT
-              </h1>
-              <p className="text-base md:text-lg text-body font-light leading-relaxed max-w-2xl">
-                Whether you're looking for more details or planning a visit, our
-                team is ready to assist you with anything you need. Reach out to
-                us anytime.
-              </p>
-            </Motion.div>
-            <form ref={form} onSubmit={sendEmail} className="space-y-4">
-              {/* Honeypot field - hidden from users, catches bots */}
-              <input
-                type="text"
-                name="website"
-                style={{ display: "none" }}
-                tabIndex="-1"
-                autoComplete="off"
-              />
+      <div className="contact-layout">
+        <aside className="contact-details" aria-labelledby="contact-team-title">
+          <h2 id="contact-team-title">Talk to our team</h2>
+          <a className="contact-email" href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a>
+          <div className="contact-phones">
+            {contactDetails.phones.map(phone => <a key={phone.href} href={phone.href}>{phone.label}</a>)}
+          </div>
+          <p className="contact-fax">Fax <a href={contactDetails.fax.href}>{contactDetails.fax.label}</a></p>
+          <p className="contact-details-note">Prefer to write? Send us an enquiry using the form.</p>
+        </aside>
 
-              {/* Full Name */}
-              <div>
-                <input
-                  type="text"
-                  name="fullName"
-                  placeholder="Full Name"
-                  required
-                  className={`w-full border-b-2 ${
-                    errors.fullName ? "border-red-500" : "border-gray-300"
-                  } bg-transparent px-0 py-3 text-base font-light placeholder-gray-400 focus:outline-none focus:border-accent-green transition-colors`}
-                />
-                {errors.fullName && (
-                  <p className="text-red-500 text-sm mt-1 font-light">
-                    {errors.fullName}
-                  </p>
-                )}
+        <div className="contact-form-panel">
+          <h2>Send an enquiry</h2>
+          <p className="contact-form-note">Share your dates, preferred layout and any questions. All fields are required.</p>
+          <form ref={form} onSubmit={sendEmail} onFocusCapture={() => setVerificationRequested(true)} noValidate aria-busy={loading}>
+            <input type="text" name="website" hidden tabIndex={-1} autoComplete="off" />
+            <div className="contact-fields">
+              <div className="contact-field-group">
+                <label htmlFor="contact-fullName">Full name</label>
+                <input className="contact-field" type="text" name="fullName" id="contact-fullName" autoComplete="name" maxLength={100}
+                  disabled={loading} required placeholder="Your full name"
+                  aria-invalid={Boolean(errors.fullName)} aria-describedby={errors.fullName ? 'contact-fullName-error' : undefined} />
+                {errors.fullName && <p id="contact-fullName-error" className="contact-error">{errors.fullName}</p>}
               </div>
-
-              {/* Email */}
-              <div>
-                <input
-                  type="email"
-                  name="email"
-                  placeholder="Email Address"
-                  required
-                  className={`w-full border-b-2 ${
-                    errors.email ? "border-red-500" : "border-gray-300"
-                  } bg-transparent px-0 py-3 text-base font-light placeholder-gray-400 focus:outline-none focus:border-accent-green transition-colors`}
-                />
-                {errors.email && (
-                  <p className="text-red-500 text-sm mt-1 font-light">
-                    {errors.email}
-                  </p>
-                )}
+              <div className="contact-field-group">
+                <label htmlFor="contact-email">Email address</label>
+                <input className="contact-field" type="email" name="email" id="contact-email" autoComplete="email" maxLength={254}
+                  disabled={loading} required placeholder="you@example.com"
+                  aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'contact-email-error' : undefined} />
+                {errors.email && <p id="contact-email-error" className="contact-error">{errors.email}</p>}
               </div>
-
-              {/* Message */}
-              <div>
-                <textarea
-                  name="message"
-                  placeholder="Message"
-                  required
-                  rows="4"
-                  className={`w-full border-b-2 ${
-                    errors.message ? "border-red-500" : "border-gray-300"
-                  } bg-transparent px-0 py-3 text-base font-light placeholder-gray-400 focus:outline-none focus:border-accent-green transition-colors resize-none`}
-                />
-                {errors.message && (
-                  <p className="text-red-500 text-sm mt-1 font-light">
-                    {errors.message}
-                  </p>
-                )}
-              </div>
-
-              {/* Submit Button */}
-              <Motion.button
-                whileHover={{ backgroundColor: "#1f3a32" }}
-                whileTap={{ scale: 0.98 }}
-                type="submit"
-                disabled={loading}
-                className="w-full bg-gray-900 text-white py-4 font-medium tracking-wider transition-colors mt-4 disabled:opacity-50"
-              >
-                {loading ? (
-                  <Loader2 className="animate-spin mx-auto" />
-                ) : (
-                  "SUBMIT"
-                )}
-              </Motion.button>
-
-              {/* Success Message */}
-              {message && (
-                <Motion.div
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  className="bg-green-50 border border-green-200 text-green-700 p-4 rounded text-sm font-light flex items-center gap-2"
-                >
-                  <i className="fas fa-check-circle"></i>
-                  {message}
-                </Motion.div>
-              )}
-            </form>
-          </Motion.div>
-
-          {/* Right: Map & Contact Info */}
-          <Motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="flex flex-col gap-6"
-          >
-            {/* Google Map */}
-            <div className="w-full h-80 rounded overflow-hidden shadow-lg">
-              <iframe
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                loading="lazy"
-                allowFullScreen=""
-                referrerPolicy="no-referrer-when-downgrade"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3533.4618739679786!2d85.31138867616707!3d27.672116227043315!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb19cd31a754c5%3A0x879dbc41050f35e!2sAloha%20Residence!5e0!3m2!1sen!2snp!4v1686888697060!5m2!1sen!2snp"
-              />
-            </div>
-
-            {/* Contact Info */}
-            <div className="bg-[#9B8B6F] text-white p-8 ">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {/* Address */}
-                <div>
-                  <h3 className="text-base font-display font-light mb-4">
-                    Address
-                  </h3>
-                  <p className="text-sm font-light leading-relaxed">
-                    Jawalakhel, Lalitpur
-                    <br />
-                    P.O.Box-7348, Kathmandu, Nepal
-                  </p>
-                </div>
-
-                {/* Contacts */}
-                <div>
-                  <h3 className="text-base font-display font-light mb-4">
-                    Contacts
-                  </h3>
-                  <p className="text-sm font-light leading-relaxed">
-                    E-mail:{" "}
-                    <a
-                      href="mailto:info@alohainn.com"
-                      className="hover:underline"
-                      title="Email Aloha Residence"
-                    >
-                      info@alohainn.com
-                    </a>
-                    <br />
-                    Tel:{" "}
-                    <a
-                      href="tel:+97755422796"
-                      className="hover:underline"
-                      title="Call Aloha Residence - 5422796"
-                    >
-                      5422796
-                    </a>
-                    ,{" "}
-                    <a
-                      href="tel:+97755426414"
-                      className="hover:underline"
-                      title="Call Aloha Residence - 5426414"
-                    >
-                      5426414
-                    </a>{" "}
-                    <br /> Fax:{" "}
-                    <a
-                      href="fax:+9775524571"
-                      className="hover:underline"
-                      title="Fax Aloha Residence - 5524571"
-                    >
-                      5524571
-                    </a>
-                    <br />
-                  </p>
-                </div>
+              <div className="contact-field-group contact-message-field">
+                <label htmlFor="contact-message">Message</label>
+                <textarea className="contact-field" name="message" id="contact-message" maxLength={5000} rows={5}
+                  disabled={loading} required placeholder="Your dates, preferred apartment layout and anything you’d like to know…"
+                  aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? 'contact-message-error' : undefined} />
+                {errors.message && <p id="contact-message-error" className="contact-error">{errors.message}</p>}
               </div>
             </div>
-          </Motion.div>
+
+            <div className="contact-verification" aria-label="Human verification">
+              <p className="contact-verification-label">Verification</p>
+              {verificationRequested ? <ContactCaptcha ref={verification} onVerified={onVerified} /> : <p className="contact-verification-hint">Complete the checkbox before sending your enquiry.</p>}
+              {errors.captcha && <p role="alert" className="contact-error">{errors.captcha}</p>}
+            </div>
+
+            {message && <div role={message.type === 'error' ? 'alert' : 'status'} className={`contact-feedback contact-feedback-${message.type}`}>
+              <p>{message.text}</p>
+              {message.type === 'error' && <a href={`mailto:${contactDetails.email}`}>Email {contactDetails.email}</a>}
+            </div>}
+
+            <button type="submit" disabled={loading} className="site-button contact-submit">
+              {loading ? <><Loader2 aria-hidden="true" className="animate-spin" size={18} /> Sending…</> : 'Send enquiry'}
+            </button>
+            <p className="contact-privacy">We’ll use your details to respond to your enquiry. <Link to="/privacy-policy/">Privacy policy</Link></p>
+            <p className="contact-captcha-notice">Protected by reCAPTCHA. Google’s <a href="https://policies.google.com/privacy">Privacy Policy</a> and <a href="https://policies.google.com/terms">Terms of Service</a> apply.</p>
+
+          </form>
         </div>
+
+        <section className="contact-location" aria-labelledby="contact-location-title">
+          <div className="contact-location-copy">
+            <h2 id="contact-location-title">Visit Aloha Residence</h2>
+            <address>Jawalakhel, Lalitpur, Nepal<span>P.O. Box 7348, Kathmandu</span></address>
+            <a className="site-text-link" href="https://maps.app.goo.gl/tU7tyWEoLYehp4ZX7" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a>
+          </div>
+          <div className="contact-map-frame"><iframe title="Aloha Residence location in Jawalakhel, Lalitpur" width="100%" height="100%" loading="lazy" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3533.4618739679786!2d85.31138867616707!3d27.672116227043315!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb19cd31a754c5%3A0x879dbc41050f35e!2sAloha%20Residence!5e0!3m2!1sen!2snp!4v1686888697060!5m2!1sen!2snp" /></div>
+        </section>
       </div>
     </section>
   );
 }
 
 export default function Contact() {
-  const schemaMarkup = {
-    "@context": "https://schema.org",
-    "@type": "RealEstateAgent",
-    name: "Aloha Residence",
-    url: "https://aloharesidence.net",
-    telephone: "+97755522796",
-    email: "info@alohainn.com",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Jawalakhel",
-      addressLocality: "Lalitpur",
-      postalCode: "7348",
-      addressCountry: "NP",
-    },
-    description:
-      "Contact Aloha Residence for inquiries about luxury apartments, penthouses, and amenities. Get in touch with our sales team.",
-    priceRange: "Luxury",
-  };
-
-  return (
-    <MotionConfig reducedMotion="user">
-    <GoogleReCaptchaProvider
-      reCaptchaKey={import.meta.env.VITE_APP_RECAPTCHA_SITE_KEY}
-    >
-      <SEO
-        title="Contact Aloha Residence | Luxury Apartments in Nepal"
-        description="Get in touch with Aloha Residence. Contact us for inquiries about luxury apartments, penthouses, and exclusive amenities in Kathmandu, Nepal."
-        keywords="contact aloha residence, luxury apartments contact, penthouse inquiry, real estate kathmandu, contact nepal real estate"
-        ogTitle="Contact Aloha Residence"
-        ogDescription="Reach out to Aloha Residence for luxury apartment inquiries and information about our premium residential spaces."
-        ogImage="/og-image.png"
-        canonical="https://aloharesidence.net/contact"
-        schemaMarkup={schemaMarkup}
-      />
-      <ContactForm />
-    </GoogleReCaptchaProvider>
-    </MotionConfig>
-  );
+  return <><SEO page="/contact/" /><ContactForm /></>;
 }

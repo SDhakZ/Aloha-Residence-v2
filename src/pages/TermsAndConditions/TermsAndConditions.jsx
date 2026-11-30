@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import React from "react";
 import SEO from "../../components/seo/SEO";
 import { motion as Motion, MotionConfig } from "motion/react";
@@ -48,14 +49,15 @@ export default function TermsAndConditions() {
     {
       title: "9. Contact Information",
       content:
-        "If you have any questions about these Terms and Conditions, please contact us at:\n• Email: info@aloharesidence.net\n• Address: Jawalakhel, Lalitpur, P.O.Box-7348, Kathmandu, Nepal\n• Phone: +977-01-5422796, 5426414",
+        "If you have questions about these Terms and Conditions, please use the contact page to reach the Aloha Residence team.",
+      contactLink: true,
     },
   ];
 
   return (
     <MotionConfig reducedMotion="user">
     <section className={`${layoutConfig.padding.md} bg-white py-16 md:py-20`}>
-      <SEO title="Terms & Conditions | Aloha Residence" description="Read the terms and conditions for using Aloha Residence website and services." canonical="https://aloharesidence.net/terms-and-conditions" />
+      <SEO page="/terms-and-conditions/" />
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <Motion.div
@@ -68,7 +70,7 @@ export default function TermsAndConditions() {
             Terms and Conditions
           </h1>
           <p className="text-base md:text-lg text-body font-light leading-relaxed">
-            Last updated: January 25, 2026
+            Last updated: November 30, 2026
           </p>
         </Motion.div>
 
@@ -88,6 +90,7 @@ export default function TermsAndConditions() {
               <p className="text-base md:text-lg text-body font-light leading-relaxed whitespace-pre-line">
                 {section.content}
               </p>
+              {section.contactLink && <Link to="/contact/" className="site-text-link">Contact Aloha Residence</Link>}
             </Motion.div>
           ))}
         </div>

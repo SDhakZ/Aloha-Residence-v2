@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 
 const categories = [
-  { title: "Residences", description: "Residences that reflect your active and inspired lifestyle.", image: "residence", alt: "Furnished living and dining spaces at Aloha Residence", href: "/residence" },
-  { title: "Amenities", description: "World-class amenities designed for modern living and leisure.", image: "amenities", alt: "Aloha Residence building and landscaped outdoor spaces", href: "/amenities" },
-  { title: "Floor plans", description: "Contemporary design that blends luxury with functionality.", image: "layouts", alt: "Open living space with a separate dining area", href: "/layouts" },
+  { title: "Residences", description: "Residences that reflect your active and inspired lifestyle.", image: "residence", alt: "Furnished living and dining spaces at Aloha Residence", href: "/residence/" },
+  { title: "Amenities", description: "World-class amenities designed for modern living and leisure.", image: "amenities", alt: "Aloha Residence building and landscaped outdoor spaces", href: "/amenities/" },
+  { title: "Floor plans", description: "Contemporary design that blends luxury with functionality.", image: "layouts", alt: "Open living space with a separate dining area", href: "/layouts/" },
 ];
 
 export default function Categories() {

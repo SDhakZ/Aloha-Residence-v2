@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import puppeteer from "puppeteer";
+import { getPageSeo } from "../src/config/seo.js";
 
 const base = process.argv[2] || "http://127.0.0.1:5173";
 const output = new URL("../design/review/", import.meta.url);
@@ -38,7 +39,7 @@ async function visit(path, width) {
   assert.equal(state.main, 1);
   assert.equal(state.canonicals, 1, `${path} must have one canonical`);
   assert.equal(state.descriptions, 1, `${path} must have one description`);
-  const expectedCanonical = `https://aloharesidence.net${path === "/" ? "" : path.replace(/\/$/, "")}`;
+  const expectedCanonical = getPageSeo(path).canonical;
   assert.equal(await page.$eval('link[rel="canonical"]', (element) => element.href), new URL(expectedCanonical).href);
   results.push({ path, ...state });
 }
@@ -50,6 +51,7 @@ try {
   }
 
   await visit("/", 390);
+  await page.click(".analytics-choice-actions button");
   console.log("Checking mobile navigation");
   await page.click('[aria-label="Open navigation"]');
   await page.waitForSelector('[role="dialog"]');
@@ -63,11 +65,11 @@ try {
   await page.waitForFunction(() => document.activeElement.getAttribute("aria-label") === "Open navigation", { timeout: 3000 });
   await page.click('[aria-label="Open navigation"]');
   await page.screenshot({ path: new URL("mobile-menu-after.png", output).pathname });
-  await page.click('[aria-label="Mobile navigation"] a[href="/layouts"]');
-  await page.waitForFunction(() => location.pathname === "/layouts");
+  await page.click('[aria-label="Mobile navigation"] a[href="/layouts/"]');
+  await page.waitForFunction(() => location.pathname === "/layouts/");
   await page.waitForSelector(".plan-options");
   assert.equal(await page.$('[role="dialog"]'), null, "Navigation must close after following a link");
-  await page.waitForFunction(() => document.querySelector('link[rel="canonical"]')?.href === "https://aloharesidence.net/layouts");
+  await page.waitForFunction(() => document.querySelector('link[rel="canonical"]')?.href === "https://aloharesidence.net/layouts/");
 
   console.log("Checking floor plan controls");
   await page.click('[aria-label="Four-Bedroom Penthouse"]');
@@ -105,7 +107,7 @@ try {
   await visit("/", 390);
   assert(await page.$eval('#home-title', (element) => getComputedStyle(element).opacity === "1"));
   console.log("Checking metadata during client-side navigation");
-  for (const path of ["/privacy-policy", "/terms-and-conditions", "/residence", "/amenities", "/layouts", "/contact", "/"]) {
+  for (const path of ["/privacy-policy/", "/terms-and-conditions/", "/residence/", "/amenities/", "/layouts/", "/contact/", "/"]) {
     await page.click(`footer a[href="${path}"]`);
     await page.waitForFunction((expected) => location.pathname === expected, {}, path);
     await page.waitForFunction((expected) => document.querySelector('link[rel="canonical"]')?.href === new URL(`https://aloharesidence.net${expected}`).href, {}, path);

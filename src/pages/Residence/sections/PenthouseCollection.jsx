@@ -11,8 +11,8 @@ export default function PenthouseCollection() {
           <img src="/images/residence/penthouse.webp" alt="Floor plans showing the living and sleeping areas across the penthouse’s two levels" width="2296" height="658" loading="lazy" decoding="async" />
         </picture>
         <div className="penthouse-actions">
-          <Link to="/layouts" className="site-button site-button-light">View apartment floor plans</Link>
-          <Link to="/contact" className="site-text-link">Enquire about the penthouse <span aria-hidden="true">↗</span></Link>
+          <Link to="/layouts/" className="site-button site-button-light">View apartment floor plans</Link>
+          <Link to="/contact/" className="site-text-link">Enquire about the penthouse <span aria-hidden="true">↗</span></Link>
         </div>
       </div>
     </section>

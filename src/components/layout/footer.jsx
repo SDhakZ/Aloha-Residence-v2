@@ -1,3 +1,4 @@
+import { contactDetails } from "../../config/contact";
 import { Link } from "react-router-dom";
 import LogoMinimalWhite from "../../assets/logo-minimal-white";
 
@@ -10,7 +11,7 @@ export default function Footer() {
             <h2>Find your space at Aloha.</h2>
             <p>Talk to us about our residences and penthouses.</p>
           </div>
-          <Link to="/contact" className="site-button site-button-light">Enquire about a residence</Link>
+          <Link to="/contact/" className="site-button site-button-light">Enquire about a residence</Link>
         </div>
         <div className="footer-grid">
           <div className="footer-brand">
@@ -20,10 +21,10 @@ export default function Footer() {
           <nav aria-label="Footer navigation">
             <h3>Explore</h3>
             <Link to="/">Home</Link>
-            <Link to="/residence">Residences</Link>
-            <Link to="/amenities">Amenities</Link>
-            <Link to="/layouts">Floor plans</Link>
-            <Link to="/contact">Contact</Link>
+            <Link to="/residence/">Residences</Link>
+            <Link to="/amenities/">Amenities</Link>
+            <Link to="/layouts/">Floor plans</Link>
+            <Link to="/contact/">Contact</Link>
           </nav>
           <div>
             <h3>Visit us</h3>
@@ -34,14 +35,14 @@ export default function Footer() {
           </div>
           <div className="footer-contact">
             <h3>Get in touch</h3>
-            <a href="mailto:info@alohainn.com">info@alohainn.com</a>
-            <a href="tel:+97755422796">5422796</a>
-            <a href="tel:+97755426414">5426414</a>
+            <a href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a>
+            <a href={contactDetails.phones[0].href}>{contactDetails.phones[0].label}</a>
+            <a href={contactDetails.phones[1].href}>{contactDetails.phones[1].label}</a>
           </div>
         </div>
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} Aloha Residence. All rights reserved.</p>
-          <nav aria-label="Legal"><Link to="/privacy-policy">Privacy policy</Link><Link to="/terms-and-conditions">Terms & conditions</Link></nav>
+          <nav aria-label="Legal"><Link to="/privacy-policy/">Privacy policy</Link><Link to="/terms-and-conditions/">Terms & conditions</Link><button type="button" onClick={() => window.dispatchEvent(new Event('aloha-cookie-settings'))}>Cookie settings</button></nav>
         </div>
       </div>
     </footer>

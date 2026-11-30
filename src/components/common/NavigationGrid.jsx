@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 
 const options = [
-  { id: "residence", label: "Explore the residences", image: "/images/navigation/residence.webp", href: "/residence" },
-  { id: "amenities", label: "Discover the amenities", image: "/images/navigation/amenities.webp", href: "/amenities" },
-  { id: "layouts", label: "View the floor plans", image: "/images/navigation/layouts.webp", href: "/layouts" },
+  { id: "residence", label: "Explore the residences", image: "/images/navigation/residence.webp", href: "/residence/" },
+  { id: "amenities", label: "Discover the amenities", image: "/images/navigation/amenities.webp", href: "/amenities/" },
+  { id: "layouts", label: "View the floor plans", image: "/images/navigation/layouts.webp", href: "/layouts/" },
 ];
 
 export default function NavigationGrid({ excludePage }) {

@@ -3,7 +3,7 @@ import { motion as Motion } from "motion/react";
 
 export default function CTAButton({
   text = "ENQUIRE NOW",
-  href = "/contact",
+  href = "/contact/",
   className = "",
 }) {
   const [isHovering, setIsHovering] = useState(false);
