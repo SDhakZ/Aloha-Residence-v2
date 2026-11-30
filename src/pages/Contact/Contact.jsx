@@ -1,10 +1,11 @@
 import React, { useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { motion as Motion, MotionConfig } from "motion/react";
 import emailjs from "@emailjs/browser";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { layoutConfig } from "@/config/layoutConfig";
 import { Loader2 } from "lucide-react";
 import { GoogleReCaptchaProvider } from "react-google-recaptcha-v3";
+import SEO from "../../components/seo/SEO";
 
 function ContactForm() {
   const form = useRef();
@@ -152,12 +153,12 @@ function ContactForm() {
         {/* Main Content Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
           {/* Left: Form */}
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <motion.div
+            <Motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
@@ -171,7 +172,7 @@ function ContactForm() {
                 team is ready to assist you with anything you need. Reach out to
                 us anytime.
               </p>
-            </motion.div>
+            </Motion.div>
             <form ref={form} onSubmit={sendEmail} className="space-y-4">
               {/* Honeypot field - hidden from users, catches bots */}
               <input
@@ -237,7 +238,7 @@ function ContactForm() {
               </div>
 
               {/* Submit Button */}
-              <motion.button
+              <Motion.button
                 whileHover={{ backgroundColor: "#1f3a32" }}
                 whileTap={{ scale: 0.98 }}
                 type="submit"
@@ -249,11 +250,11 @@ function ContactForm() {
                 ) : (
                   "SUBMIT"
                 )}
-              </motion.button>
+              </Motion.button>
 
               {/* Success Message */}
               {message && (
-                <motion.div
+                <Motion.div
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
@@ -261,13 +262,13 @@ function ContactForm() {
                 >
                   <i className="fas fa-check-circle"></i>
                   {message}
-                </motion.div>
+                </Motion.div>
               )}
             </form>
-          </motion.div>
+          </Motion.div>
 
           {/* Right: Map & Contact Info */}
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
@@ -345,7 +346,7 @@ function ContactForm() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </Motion.div>
         </div>
       </div>
     </section>
@@ -373,41 +374,22 @@ export default function Contact() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <GoogleReCaptchaProvider
       reCaptchaKey={import.meta.env.VITE_APP_RECAPTCHA_SITE_KEY}
     >
-      <head>
-        <title>Contact Aloha Residence | Luxury Apartments in Nepal</title>
-        <meta
-          name="description"
-          content="Get in touch with Aloha Residence. Contact us for inquiries about luxury apartments, penthouses, and exclusive amenities in Kathmandu, Nepal."
-        />
-        <meta
-          name="keywords"
-          content="contact aloha residence, luxury apartments contact, penthouse inquiry, real estate kathmandu, contact nepal real estate"
-        />
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="Aloha Residence" />
-        <meta property="og:title" content="Contact Aloha Residence" />
-        <meta
-          property="og:description"
-          content="Reach out to Aloha Residence for luxury apartment inquiries and information about our premium residential spaces."
-        />
-        <meta property="og:image" content="/og-image.png" />
-        <meta property="og:url" content="https://aloharesidence.net/contact" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Contact Aloha Residence" />
-        <meta
-          name="twitter:description"
-          content="Reach out to Aloha Residence for luxury apartment inquiries and information about our premium residential spaces."
-        />
-        <meta name="twitter:image" content="/og-image.png" />
-        <link rel="canonical" href="https://aloharesidence.net/contact" />
-        <script type="application/ld+json">
-          {JSON.stringify(schemaMarkup)}
-        </script>
-      </head>
+      <SEO
+        title="Contact Aloha Residence | Luxury Apartments in Nepal"
+        description="Get in touch with Aloha Residence. Contact us for inquiries about luxury apartments, penthouses, and exclusive amenities in Kathmandu, Nepal."
+        keywords="contact aloha residence, luxury apartments contact, penthouse inquiry, real estate kathmandu, contact nepal real estate"
+        ogTitle="Contact Aloha Residence"
+        ogDescription="Reach out to Aloha Residence for luxury apartment inquiries and information about our premium residential spaces."
+        ogImage="/og-image.png"
+        canonical="https://aloharesidence.net/contact"
+        schemaMarkup={schemaMarkup}
+      />
       <ContactForm />
     </GoogleReCaptchaProvider>
+    </MotionConfig>
   );
 }

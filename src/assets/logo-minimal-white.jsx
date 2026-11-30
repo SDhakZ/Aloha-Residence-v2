@@ -1,4 +1,5 @@
-export default () => (
+export default function LogoMinimalWhite() {
+  return (
   <svg
     width="226"
     height="70"
@@ -69,4 +70,5 @@ export default () => (
       fill="black"
     />
   </svg>
-);
+  );
+}

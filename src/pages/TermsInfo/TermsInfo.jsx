@@ -1,5 +1,6 @@
 import React from "react";
-import { motion } from "framer-motion";
+import SEO from "../../components/seo/SEO";
+import { motion as Motion, MotionConfig } from "motion/react";
 import { layoutConfig } from "@/config/layoutConfig";
 
 export default function TermsInfo() {
@@ -49,10 +50,12 @@ export default function TermsInfo() {
   ];
 
   return (
+    <MotionConfig reducedMotion="user">
     <section className={`${layoutConfig.padding.md} bg-white py-16 md:py-20`}>
+      <SEO title="Privacy Policy | Aloha Residence" description="Read Aloha Residence's privacy policy to learn how we collect, use, and protect your personal information." canonical="https://aloharesidence.net/privacy-policy" />
       <div className="max-w-4xl mx-auto">
         {/* Header */}
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -64,12 +67,12 @@ export default function TermsInfo() {
           <p className="text-base md:text-lg text-body font-light leading-relaxed">
             Last updated: January 25, 2026
           </p>
-        </motion.div>
+        </Motion.div>
 
         {/* Content */}
         <div className="space-y-12">
           {sections.map((section, index) => (
-            <motion.div
+            <Motion.div
               key={index}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -97,10 +100,11 @@ export default function TermsInfo() {
                   ))}
                 </div>
               )}
-            </motion.div>
+            </Motion.div>
           ))}
         </div>
       </div>
     </section>
+    </MotionConfig>
   );
 }

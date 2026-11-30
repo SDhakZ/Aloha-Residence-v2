@@ -7,7 +7,7 @@ export default function Hero() {
       title="RESIDENCE"
       description="Experience refined living in a fully furnished apartment featuring a separate living room, spacious and elegantly designed interiors, and private balconies in every residence."
       image="/images/residence/residence-hero.webp"
-      backgroundColor="#E4DAB6"
+      backgroundColor="#e8e7df"
     />
   );
 }

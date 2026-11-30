@@ -7,7 +7,7 @@ export default function Hero() {
       title="FEATURES AND AMENITIES"
       description="A harmonious blend of comfort and design, these residences feature thoughtfully crafted interiors, generous living spaces, and private balconies that create a peaceful living experience."
       image="/images/amenities/amenities-hero.webp"
-      backgroundColor="#B6CDB7"
+      backgroundColor="#dce5db"
     />
   );
 }

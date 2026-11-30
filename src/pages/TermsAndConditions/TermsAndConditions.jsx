@@ -1,5 +1,6 @@
 import React from "react";
-import { motion } from "framer-motion";
+import SEO from "../../components/seo/SEO";
+import { motion as Motion, MotionConfig } from "motion/react";
 import { layoutConfig } from "@/config/layoutConfig";
 
 export default function TermsAndConditions() {
@@ -52,10 +53,12 @@ export default function TermsAndConditions() {
   ];
 
   return (
+    <MotionConfig reducedMotion="user">
     <section className={`${layoutConfig.padding.md} bg-white py-16 md:py-20`}>
+      <SEO title="Terms & Conditions | Aloha Residence" description="Read the terms and conditions for using Aloha Residence website and services." canonical="https://aloharesidence.net/terms-and-conditions" />
       <div className="max-w-4xl mx-auto">
         {/* Header */}
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -67,12 +70,12 @@ export default function TermsAndConditions() {
           <p className="text-base md:text-lg text-body font-light leading-relaxed">
             Last updated: January 25, 2026
           </p>
-        </motion.div>
+        </Motion.div>
 
         {/* Content */}
         <div className="space-y-12">
           {sections.map((section, index) => (
-            <motion.div
+            <Motion.div
               key={index}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -85,12 +88,12 @@ export default function TermsAndConditions() {
               <p className="text-base md:text-lg text-body font-light leading-relaxed whitespace-pre-line">
                 {section.content}
               </p>
-            </motion.div>
+            </Motion.div>
           ))}
         </div>
 
         {/* Agreement */}
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5 }}
@@ -101,8 +104,9 @@ export default function TermsAndConditions() {
             you have read, understood, and agree to be bound by all of the terms
             and conditions in this Terms and Conditions agreement.
           </p>
-        </motion.div>
+        </Motion.div>
       </div>
     </section>
+    </MotionConfig>
   );
 }

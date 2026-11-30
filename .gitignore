@@ -34,3 +34,7 @@ dist-ssr
 .AppleDouble
 .LSOverride 
 
+
+# Generated browser review artifacts and deployment archives
+/design/review/
+/dist-*.zip

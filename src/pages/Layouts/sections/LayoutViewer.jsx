@@ -1,14 +1,9 @@
 import { useState } from "react";
-import { layoutConfig } from "../../../config/layoutConfig";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { Dialog, DialogContent } from "../../../components/ui/dialog";
-import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { ArrowLeft, ArrowRight, Maximize2 } from "lucide-react";
+import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogTrigger } from "../../../components/ui/dialog";
 
-const LayoutViewer = () => {
-  const [selectedLayout, setSelectedLayout] = useState(0);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const layoutsData = [
+const layoutsData = [
     {
       id: 1,
       name: "Two-Bedroom (Type A)",
@@ -51,205 +46,68 @@ const LayoutViewer = () => {
     },
   ];
 
+export default function LayoutViewer({ standalone = true }) {
+  const [selectedLayout, setSelectedLayout] = useState(0);
   const current = layoutsData[selectedLayout];
+  const DetailHeading = standalone ? "h2" : "h3";
+  const goToPrevious = () => setSelectedLayout((index) => (index + layoutsData.length - 1) % layoutsData.length);
+  const goToNext = () => setSelectedLayout((index) => (index + 1) % layoutsData.length);
 
-  const goToPrevious = () => {
-    setSelectedLayout((prev) =>
-      prev === 0 ? layoutsData.length - 1 : prev - 1,
-    );
-  };
-
-  const goToNext = () => {
-    setSelectedLayout((prev) =>
-      prev === layoutsData.length - 1 ? 0 : prev + 1,
-    );
-  };
+  const controls = (
+    <div className="plan-controls">
+      <button type="button" onClick={goToPrevious} aria-label="Previous floor plan"><ArrowLeft size={18} aria-hidden="true" /><span>Previous</span></button>
+      <span className="plan-count">{selectedLayout + 1} / {layoutsData.length}</span>
+      <button type="button" onClick={goToNext} aria-label="Next floor plan"><span>Next</span><ArrowRight size={18} aria-hidden="true" /></button>
+    </div>
+  );
 
   return (
-    <section
-      className={`${layoutConfig.padding.md} bg-white py-6 md:py-8 mb-10 md:mb-14`}
-    >
-      {/* Banner with Overlay */}
-      <div className="relative w-full mb-12 overflow-x-hidden">
-        <motion.img
-          src="/images/layouts/layouts-header.webp"
-          alt="Layouts Header"
-          title="Residence Layouts Overview"
-          className="w-full h-56 md:h-100 overflow-x-clip object-cover"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6 }}
-        />
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="absolute inset-0 bg-black/30 flex items-center justify-center"
-        >
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="text-3xl md:text-4xl font-display text-white tracking-wider"
-          >
-            LAYOUTS
-          </motion.h1>
-        </motion.div>
-      </div>
-
-      <div className="flex flex-col lg:flex-row gap-8">
-        {/* Left: Navigation */}
-        <motion.nav
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6 }}
-          className="flex lg:flex-col lg:w-64 h-min shrink-0 flex-row gap-2 bg-[#F5F5F1] p-2"
-        >
-          {layoutsData.map((layout, idx) => (
-            <motion.button
-              key={layout.id}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ duration: 0.4, delay: idx * 0.1 }}
-              className={`border-b-4 lg:border-l-4 lg:border-b-0 w-full cursor-pointer px-2 md:px-5 py-4 text-center lg:text-left text-xs md:text-sm font-medium transition-all ${
-                selectedLayout === idx
-                  ? " bg-[#E6E1D7] border-[#1f3a32] font-regular text-gray-900"
-                  : "border-transparent bg-[#F2F0EB] text-gray-600  hover:bg-[#E6E1D7] hover:text-gray-900"
-              }`}
-              onClick={() => setSelectedLayout(idx)}
-            >
-              {window.innerWidth < 1024 ? layout.abvName : layout.name}
-            </motion.button>
+    <section className="floor-plan-section section-space" aria-label="Apartment floor plans">
+      <div className="site-container">
+        {standalone ? (
+          <div className="plan-banner">
+            <img src="/images/layouts/layouts-header.webp" alt="Living and dining areas in an Aloha residence" width="1600" height="600" fetchPriority="high" />
+            <h1>Apartment floor plans</h1>
+          </div>
+        ) : (
+          <div className="section-heading">
+            <h2>A space for the way you live</h2>
+            <Link className="site-text-link" to="/layouts">Explore all floor plans <span aria-hidden="true">↗</span></Link>
+          </div>
+        )}
+        <div className="plan-options" role="group" aria-label="Choose a floor plan">
+          {layoutsData.map((layout, index) => (
+            <button type="button" key={layout.id} aria-pressed={selectedLayout === index} onClick={() => setSelectedLayout(index)} aria-label={layout.name}>
+              {layout.abvName}
+            </button>
           ))}
-        </motion.nav>
-
-        {/* Middle: Info */}
-        <motion.article
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="flex-1"
-        >
-          <motion.h2
-            key={current.name}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.4 }}
-            className="mb-4 text-base leading-loose font-display font-semibold uppercase tracking-wider text-heading"
-          >
-            {current.name}
-          </motion.h2>
-          <motion.p
-            key={current.description}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.4, delay: 0.1 }}
-            className="mb-6 text-base leading-8 text-body"
-          >
-            {current.description}
-          </motion.p>
-          <motion.a
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.4, delay: 0.2 }}
-            href="/contact"
-            className="inline-block  text-sm font-extralight text-gray-600 transition-colors hover:text-gray-900"
-          >
-            ENQUIRE →
-          </motion.a>
-        </motion.article>
-
-        {/* Right: Image with Rotated Label */}
-        <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="relative flex flex-2 flex-col items-center self-start"
-        >
-          <div className="w-full aspect-video overflow-hidden rounded">
-            <motion.img
-              key={current.image}
-              src={current.image}
-              alt={current.type}
-              title={current.name}
-              className="w-full h-full object-contain cursor-pointer hover:opacity-90 transition-opacity"
-              onClick={() => setIsModalOpen(true)}
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6 }}
-            />
+        </div>
+        <div className="plan-grid">
+          <div className="plan-description" aria-live="polite" aria-atomic="true">
+            <DetailHeading>{current.name}</DetailHeading>
+            <p>{current.description}</p>
+            <Link to="/contact" className="site-button">Enquire about this residence</Link>
           </div>
-
-          {/* Navigation Arrows */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex items-center justify-between w-full mt-4 px-4"
-          >
-            <button
-              onClick={goToPrevious}
-              className="group cursor-pointer flex items-center gap-2 transition-all"
-              aria-label="Previous layout"
-            >
-              <ArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1" />
-              <span className="text-xs tracking-widest font-light text-gray-900 whitespace-nowrap">
-                PREVIOUS
-              </span>
-            </button>
-
-            <button
-              onClick={goToNext}
-              className="group cursor-pointer flex items-center gap-2 transition-all"
-              aria-label="Next layout"
-            >
-              <span className="text-xs tracking-widest font-light text-gray-900 whitespace-nowrap">
-                NEXT
-              </span>
-              <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-            </button>
-          </motion.div>
-        </motion.div>
+          <Dialog>
+            <div className="plan-preview">
+              <DialogTrigger asChild>
+                <button type="button" className="plan-zoom" aria-label={`Enlarge ${current.name} floor plan`}>
+                  <img src={current.image} alt={`${current.name} floor plan showing the room arrangement and verandahs`} width="1000" height="700" loading="lazy" decoding="async" />
+                  <span><Maximize2 size={16} aria-hidden="true" /> Enlarge floor plan</span>
+                </button>
+              </DialogTrigger>
+              {controls}
+            </div>
+            <DialogContent className="plan-dialog">
+              <DialogTitle>{current.name}</DialogTitle>
+              <DialogDescription>Detailed floor plan. Use Previous and Next to compare residences.</DialogDescription>
+              <a className="plan-original" href={current.imageLarge} target="_blank" rel="noopener noreferrer">Open full-size image <span className="sr-only">in a new tab</span></a>
+              <img src={current.imageLarge} alt={`${current.name} detailed floor plan`} />
+              {controls}
+            </DialogContent>
+          </Dialog>
+        </div>
       </div>
-
-      {/* Image Modal */}
-      <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-        <DialogContent className="min-w-[90vw] h-[90vh] max-w-full max-h-full flex flex-col items-center justify-center p-0">
-          <img
-            title={current.name}
-            src={current.imageLarge}
-            alt={current.type}
-            className="w-full h-full rounded object-contain"
-          />
-
-          {/* Navigation Arrows in Modal */}
-          <div className="absolute bottom-8 left-0 right-0 flex items-center justify-between px-8">
-            <button
-              onClick={goToPrevious}
-              className="group cursor-pointer flex items-center gap-2 transition-all"
-              aria-label="Previous layout"
-            >
-              <ArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1 text-black" />
-              <span className="text-xs tracking-widest font-light text-black whitespace-nowrap">
-                PREVIOUS
-              </span>
-            </button>
-
-            <button
-              onClick={goToNext}
-              className="group cursor-pointer flex items-center gap-2 transition-all"
-              aria-label="Next layout"
-            >
-              <span className="text-xs tracking-widest font-light text-black whitespace-nowrap">
-                NEXT
-              </span>
-              <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1 text-black" />
-            </button>
-          </div>
-        </DialogContent>
-      </Dialog>
     </section>
   );
-};
-
-export default LayoutViewer;
+}

@@ -1,14 +1,17 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import tailwindcss from "@tailwindcss/vite";
-import path from "path";
+import { fileURLToPath } from "node:url";
+import prerender from "@prerenderer/rollup-plugin";
+import puppeteerRenderer from "@prerenderer/renderer-puppeteer";
+import { injectMetaTags } from "./prerender-meta.js";
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
   },
   build: {
@@ -20,21 +23,10 @@ export default defineConfig({
         manualChunks: {
           // Vendor libraries
           react: ["react", "react-dom", "react-router-dom"],
-          framer: ["framer-motion"],
+          framer: ["motion/react"],
           email: ["@emailjs/browser"],
           recaptcha: ["react-google-recaptcha-v3"],
-          // Component chunks for better loading
-          common: [
-            "./src/components/common/NavigationGrid.jsx",
-            "./src/components/layout/header.jsx",
-            "./src/components/layout/footer.jsx",
-          ],
-          pages: [
-            "./src/pages/Home/Home.jsx",
-            "./src/pages/Residence/Residence.jsx",
-            "./src/pages/Amenities/Amenities.jsx",
-            "./src/pages/Layouts/Layouts.jsx",
-          ],
+
         },
         entryFileNames: "js/[name]-[hash].js",
         chunkFileNames: "js/[name]-[hash].js",
@@ -50,6 +42,33 @@ export default defineConfig({
           }
         },
       },
+      plugins: [
+        prerender({
+          routes: [
+            "/",
+            "/residence",
+            "/amenities",
+            "/layouts",
+            "/contact",
+            "/privacy-policy",
+            "/terms-and-conditions",
+          ],
+          renderer: new puppeteerRenderer({
+            renderAfterTime: 1000, // Wait 1 second for React to render
+          }),
+          postProcess(renderedRoute) {
+            // Inject SEO meta tags
+            renderedRoute.html = injectMetaTags(
+              renderedRoute.html,
+              renderedRoute.route,
+            );
+            // Minify HTML
+            renderedRoute.html = renderedRoute.html
+              .replace(/>\s+</g, "><")
+              .trim();
+          },
+        }),
+      ],
     },
   },
 });
