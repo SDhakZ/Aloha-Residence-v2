@@ -1,0 +1,27 @@
+ALOHA RESIDENCE — THE PRIVATE ADDRESS
+Refined direction 07 / 30 November 2026
+
+ARTWORK
+A custom drawn A/R monogram with a curved shared crossbar, open R bowl, and controlled terminal. All logo lettering is outlined vector artwork. Cormorant Garamond Medium and SemiBold are used for the wordmark and descriptor under the SIL Open Font License (included).
+
+FILES
+aloha-stacked-primary.svg: bronze monogram with espresso lettering; recommended on ivory.
+monogram, stacked, horizontal and wordmark: bronze, espresso, black and ivory one-colour versions.
+PNG exports include transparent backgrounds. The preview board includes its own backgrounds.
+
+PALETTE
+Antique bronze #97713E / RGB 151 113 62
+Espresso #2C1C16 / RGB 44 28 22
+Warm ivory #F7F2E9 / RGB 247 242 233
+CMYK and metallic finishes require physical proofs on the actual substrate.
+
+SIZE AND SPACE
+Use the detailed monogram at 48 px wide or larger. At smaller sizes its finest strokes weaken; the 16/24 px samples are diagnostic, not recommended uses. A dedicated micro icon has not been finalised.
+Suggested minimums: stacked 320 px wide; horizontal 480 px wide; wordmark 300 px wide. Verify the RESIDENCE descriptor at the actual display resolution.
+Keep clear space around the artwork of at least one quarter of the monogram height. Preserve the aspect ratio and fixed lockup spacing. Use ivory on dark backgrounds and espresso on light backgrounds. Do not add bevels, shadows, gradients or outlines.
+
+VERIFICATION
+Inspected rendered large and small samples, one-colour, reversed, mirrored and rotated views. Monogram SVG audit: no issues found (heuristic score 100/100). Outlined serif lettering raises automated complexity counts; it is not a low-resolution raster.
+Final trademark clearance, production proofs, engraving and fabrication trials have not been performed. Outlines overlap as drawn; a sign fabricator should merge them before cutting.
+
+These files are refined review artwork. They have not been installed on the live website.

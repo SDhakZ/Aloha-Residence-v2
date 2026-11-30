@@ -1,0 +1,34 @@
+{
+  "brand": "Aloha Residence",
+  "source": "Existing Aloha Residence website, Jawalakhel, Lalitpur, Nepal",
+  "assumptions": [
+    "Audience: apartment buyers and residents seeking enduring quality",
+    "Personality: calm, welcoming, refined, architectural",
+    "Uses: facade signage, website header, stationery, small digital icon"
+  ],
+  "palette_direction": [
+    "deep evergreen",
+    "warm ivory",
+    "muted bronze"
+  ],
+  "avoid": [
+    "palm-tree and wave resort cues",
+    "generic roof silhouettes",
+    "skylines",
+    "ornamental luxury crests"
+  ],
+  "longlist": [
+    "A with an open terrace cut",
+    "Four softened corners enclosing a shared courtyard",
+    "Serif A with low bridge and open sky",
+    "Connected AL monogram",
+    "Five-letter colonnade wordmark",
+    "Two interlocking balconies",
+    "Lightwell in an abstract O",
+    "Horizon cut through an A",
+    "Paired leaves enclosing a doorway",
+    "Terraced contour seal"
+  ],
+  "selection": "Terrace A for architectural recognition; Open Courtyard for community and softness; Quiet Signature for typographic warmth.",
+  "font_sources": "Cormorant Garamond Medium and Manrope, Google Fonts, SIL OFL; logo lettering converted to paths."
+}
