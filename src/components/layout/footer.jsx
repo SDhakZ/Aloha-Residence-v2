@@ -1,6 +1,6 @@
 import { contactDetails } from "../../config/contact";
 import { Link } from "react-router-dom";
-import LogoMinimalWhite from "../../assets/logo-minimal-white";
+import LogoClassic from "../common/LogoClassic";
 
 export default function Footer() {
   return (
@@ -15,7 +15,7 @@ export default function Footer() {
         </div>
         <div className="footer-grid">
           <div className="footer-brand">
-            <Link to="/" aria-label="Aloha Residence home"><LogoMinimalWhite /></Link>
+            <Link to="/" aria-label="Aloha Residence home"><LogoClassic /></Link>
             <p>Refined living in Jawalakhel,<br />Lalitpur, Nepal.</p>
           </div>
           <nav aria-label="Footer navigation">

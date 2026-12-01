@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Menu, X } from "lucide-react";
-import LogoMinimal from "../../assets/logo-minimal";
+import LogoClassic from "../common/LogoClassic";
 
 const navigation = [
   { label: "Home", to: "/" },
@@ -54,7 +54,7 @@ export default function Header() {
     <header className="site-header">
       <div className="site-container header-inner">
         <Link to="/" className="brand-link" aria-label="Aloha Residence home">
-          <LogoMinimal />
+          <LogoClassic />
         </Link>
         <nav className="desktop-navigation" aria-label="Main navigation">
           {navigation.map((item) => (

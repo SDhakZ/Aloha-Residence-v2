@@ -34,7 +34,9 @@ img { max-width: 100%; }
 .site-header { position: sticky; top: 0; z-index: 40; background: var(--aloha-stone); border-bottom: 1px solid var(--aloha-line); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; min-height: 88px; }
 .brand-link { display: inline-flex; align-items: center; min-height: 48px; flex-shrink: 0; }
-.brand-link svg { width: 134px; height: auto; }
+.classic-logo { display: block; height: auto; object-fit: contain; }
+.brand-link .classic-logo { width: 80px; }
+.logo-banner .classic-logo { width: 160px; }
 .desktop-navigation { display: flex; align-items: center; gap: clamp(1.5rem, 3vw, 3rem); }
 .desktop-navigation a { display: flex; align-items: center; min-height: 48px; font-size: .875rem; border-bottom: 2px solid transparent; }
 .desktop-navigation a:hover, .desktop-navigation a[aria-current="page"] { color: var(--aloha-green); border-bottom-color: var(--aloha-green); }
@@ -121,7 +123,7 @@ img { max-width: 100%; }
 .footer-invitation p { margin-top: 1rem; color: #d4dfd7; }
 .footer-invitation .site-button { flex-shrink: 0; }
 .footer-grid { display: grid; grid-template-columns: 1.25fr .8fr 1fr 1fr; gap: 2rem; padding-block: 3rem; }
-.footer-brand svg { width: 160px; height: auto; }
+.footer-brand .classic-logo { width: 144px; }
 .footer-brand p { color: #d4dfd7; margin-top: 1.5rem; font-size: .9rem; }
 .footer-grid h3 { font-size: .95rem; font-weight: 600; margin-bottom: 1rem; }
 .footer-grid nav, .footer-contact { display: flex; flex-direction: column; align-items: flex-start; }
@@ -148,7 +150,7 @@ img { max-width: 100%; }
 }
 @media (max-width: 767px) {
   .header-inner { min-height: 76px; }
-  .brand-link svg { width: 116px; }
+  .brand-link .classic-logo { width: 68px; }
   .header-enquiry { padding-inline: 1rem; min-height: 44px; }
   .header-actions { gap: .5rem; }
   .menu-toggle { width: 44px; height: 44px; }
@@ -191,7 +193,7 @@ img { max-width: 100%; }
 }
 @media (max-width: 359px) {
   .header-inner { padding-inline: 1rem; }
-  .brand-link svg { width: 106px; }
+  .brand-link .classic-logo { width: 68px; }
   .header-enquiry { padding-inline: .75rem; }
   .explore-link { gap: 1rem; }
   .explore-copy h3 { font-size: 1.2rem; }
